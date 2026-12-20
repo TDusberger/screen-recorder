@@ -1,0 +1,10 @@
+# Testvideos und Test-Präsentation enthalten Bildschirmaufnahmen – nicht einchecken
+test/
+
+# Abhängigkeiten der lokalen Tests/Werkzeuge und temporäre Testdateien
+node_modules/
+tests/.tmp/
+
+# Vercel: Projektverknüpfung und heruntergeladene Umgebungsvariablen
+.vercel/
+.env*

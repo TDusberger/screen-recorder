@@ -1,0 +1,17 @@
+{
+  "name": "screen-recorder",
+  "private": true,
+  "license": "MIT",
+  "description": "Bildschirmaufnahme für Schulungsvideos – öffentliche, statische Einzeldatei (index.html) auf Vercel, ohne Anmeldung und ohne Build. Diese package.json dient nur den lokalen Tests und Werkzeugen und wird nicht hochgeladen (.vercelignore).",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/alle.mjs",
+    "csp": "node tools/csp-hashes.mjs",
+    "preview": "node tests/server.mjs",
+    "kopf-einbetten": "node --disable-warning=ExperimentalWarning tools/kopf-einbetten.mjs"
+  },
+  "devDependencies": {
+    "@vercel/routing-utils": "^6.6.1",
+    "playwright-core": "^1.65.1"
+  }
+}

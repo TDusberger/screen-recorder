@@ -1,0 +1,8 @@
+# Einheitliche Zeilenenden (LF) in Repository, Arbeitskopie und Auslieferung.
+# Die CSP-Hashes in vercel.json werden ohnehin auf LF-normalisiertem Text berechnet
+# (wie der Browser), LF überall hält aber lokale Datei und Auslieferung byte-gleich.
+* text=auto eol=lf
+*.pdf binary
+*.pptx binary
+*.mp4 binary
+*.woff2 binary

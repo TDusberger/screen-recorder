@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurzanleitung Schulungsvideo</title>
+<!-- Favicon: Monitor mit rotem Aufnahme-Punkt, als SVG eingebettet (keine Zusatzdatei) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='3' width='30' height='21' rx='3' fill='%231f5fbf'/%3E%3Crect x='4' y='6' width='24' height='15' rx='1' fill='%23fff'/%3E%3Ccircle cx='16' cy='13.5' r='5' fill='%23e3241b'/%3E%3Crect x='13' y='24' width='6' height='3' fill='%231f5fbf'/%3E%3Crect x='8' y='27' width='16' height='3' rx='1.5' fill='%231f5fbf'/%3E%3C/svg%3E">
+<style>
+  /* Seitenrahmen nur für diese Datei (Druck/PDF). Der Inhalt zwischen den GUIDE-Markierungen
+     wird zusätzlich in die App (index.html, Knopf „Anleitung“) übernommen: node tools/build-guide.mjs */
+  @page { size: A4; margin: 10mm 12mm; }
+  html, body { margin: 0; background: #fff; color: #000; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+  .sheet { font-size: 9.2pt; }
+  @media screen {
+    body { background: #e8e8e8; }
+    .sheet { box-sizing: border-box; width: 210mm; max-width: calc(100% - 32px); min-height: 297mm;
+             margin: 16px auto; padding: 10mm 12mm; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.2); }
+  }
+  @media print { .sheet { width: auto; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+<!--GUIDE:BEGIN-->
+<style>
+  .guide { line-height: 1.33; }
+  .guide h1 { font-size: 1.75em; line-height: 1.15; margin: 0 0 .15em; }
+  .guide .g-sub { margin: 0 0 .9em; }
+  .guide h2 { font-size: 1.12em; margin: 0 0 .15em; }
+  .guide h3 { font-size: 1.12em; margin: .9em 0 .3em; }
+  .guide ol.g-steps { list-style: none; margin: 0; padding: 0; }
+  .guide .g-step { display: grid; grid-template-columns: 2.2em 1fr; column-gap: .55em; margin: 0 0 .55em; break-inside: avoid; }
+  .guide .g-num { width: 1.75em; height: 1.75em; border: 2px solid currentColor; border-radius: 50%;
+                  display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.05em; }
+  .guide ul { margin: 0; padding-left: 1.15em; }
+  .guide li { margin: .08em 0; }
+  .guide .g-box { border: 1.5px solid currentColor; border-radius: 6px; padding: .45em .8em .5em; margin: .2em 0 0; break-inside: avoid; }
+  .guide .g-box h3 { margin-top: 0; }
+  .guide table { width: 100%; border-collapse: collapse; break-inside: avoid; }
+  .guide th, .guide td { border: 1px solid currentColor; padding: .28em .5em; text-align: left; vertical-align: top; }
+  .guide th { border-bottom-width: 2px; }
+  .guide td:first-child { width: 31%; font-weight: 600; }
+</style>
+<div class="guide">
+  <h1>Kurzanleitung: Schulungsvideo aufnehmen</h1>
+  <p class="g-sub">So nehmen Sie Ihren Bildschirm mit Ton auf, z.&nbsp;B. um eine Funktion in SAP zu zeigen. Das Video bleibt auf Ihrem PC.</p>
+
+  <ol class="g-steps">
+    <li class="g-step"><span class="g-num">1</span><div>
+      <h2>Vorbereiten</h2>
+      <ul>
+        <li>Schalten Sie <b>„Nicht stören“</b> ein: unten rechts auf die Uhrzeit klicken, dann auf das Glocken-Symbol. So erscheinen keine Mitteilungen im Video.</li>
+        <li>Schließen Sie Ihr <b>Headset</b> an.</li>
+        <li>Öffnen Sie das Programm, das Sie zeigen möchten, z.&nbsp;B. SAP. Schließen Sie alles, was nicht ins Video gehört, etwa E-Mails oder Chats.</li>
+      </ul>
+    </div></li>
+
+    <li class="g-step"><span class="g-num">2</span><div>
+      <h2>Aufnahme-Programm öffnen</h2>
+      <ul>
+        <li>Öffnen Sie den <b>Link</b> zum Aufnahme-Programm in Edge oder Chrome. Tipp: als Favorit speichern.</li>
+        <li>Klicken Sie auf <b>„Mikrofon freigeben“</b> und erlauben Sie den Zugriff.</li>
+        <li>Wählen Sie Ihr Headset aus. Sprechen Sie zur Probe: Der Balken soll sich bewegen, aber nicht ständig rot sein.</li>
+        <li>Sollen auch Töne vom PC ins Video? Dann setzen Sie den Haken bei <b>„Systemton aufnehmen“</b>.</li>
+        <li>Geben Sie einen <b>Titel</b> ein, z.&nbsp;B. „Bestellung anlegen“. Der Titel wird der Name der Datei.</li>
+      </ul>
+    </div></li>
+
+    <li class="g-step"><span class="g-num">3</span><div>
+      <h2>Aufnahme starten</h2>
+      <ul>
+        <li>Klicken Sie auf <b>„Bildschirm wählen und Aufnahme starten“</b>.</li>
+        <li>Wählen Sie <b>„Gesamter Bildschirm“</b> und klicken Sie auf das Bild Ihres Bildschirms. Nur so sind auch kleine Fenster und Meldungen im Video.</li>
+        <li>Für Töne vom PC: Haken bei <b>„Systemaudio teilen“</b> setzen.</li>
+        <li>Klicken Sie auf <b>„Teilen“</b>.</li>
+      </ul>
+    </div></li>
+
+    <li class="g-step"><span class="g-num">4</span><div>
+      <h2>Vorführen</h2>
+      <ul>
+        <li>Es zählt von 3 rückwärts. Dann läuft die Aufnahme.</li>
+        <li><b>Minimieren</b> Sie das Aufnahme-Fenster (Strich oben rechts). Die Aufnahme läuft weiter. In der Taskleiste sehen Sie „● REC“ und die Zeit.</li>
+        <li>Führen Sie die Funktion vor. Erklären Sie dabei, was Sie tun.</li>
+      </ul>
+    </div></li>
+
+    <li class="g-step"><span class="g-num">5</span><div>
+      <h2>Beenden und speichern</h2>
+      <ul>
+        <li>Klicken Sie in der kleinen Leiste am Bildschirmrand auf <b>„Freigabe beenden“</b>.</li>
+        <li>Öffnen Sie das Aufnahme-Fenster wieder über die Taskleiste.</li>
+        <li>Warten Sie, bis „Video wird für PowerPoint vorbereitet“ verschwindet. Sehen Sie sich die Vorschau an.</li>
+        <li>Klicken Sie auf <b>„Speichern …“</b> und wählen Sie einen Ordner.</li>
+      </ul>
+    </div></li>
+  </ol>
+
+  <div class="g-box">
+    <h3>Tipps</h3>
+    <ul>
+      <li><b>Ein Video pro Funktion.</b> Gut sind 3 bis 10 Minuten.</li>
+      <li>Bewegen Sie die Maus <b>langsam</b>. Warten Sie nach jedem Klick kurz.</li>
+      <li>Vertan? Nutzen Sie <b>„Pause“</b> und <b>„Fortsetzen“</b>, statt neu anzufangen.</li>
+      <li>Speichern Sie jedes Video gleich. Bis dahin ist es nur im Aufnahme-Fenster.</li>
+      <li>Das fertige Video können Sie direkt in <b>PowerPoint</b> einfügen: Einfügen → Video → Dieses Gerät.</li>
+    </ul>
+  </div>
+
+  <h3>Kleine Fehlerhilfe</h3>
+  <table>
+    <thead><tr><th>Problem</th><th>Lösung</th></tr></thead>
+    <tbody>
+      <tr><td>Meine Stimme ist nicht im Video</td>
+          <td>Ist das richtige Headset gewählt? Bewegt sich der Balken beim Sprechen? Ist „Mikrofon aufnehmen“ angehakt und nicht stumm geschaltet?</td></tr>
+      <tr><td>Töne vom PC fehlen</td>
+          <td>„Systemton aufnehmen“ anhaken. Beim Start „Gesamter Bildschirm“ wählen und „Systemaudio teilen“ anhaken.</td></tr>
+      <tr><td>Aufnahme lässt sich nicht starten</td>
+          <td>Link in Edge oder Chrome öffnen (nicht im Internet Explorer oder Firefox). Erscheint eine Fehlermeldung, ist die Aufnahme auf Ihrem PC evtl. gesperrt. Fragen Sie Ihre IT.</td></tr>
+      <tr><td>Die Leiste „Freigabe beenden“ ist im Video zu sehen</td>
+          <td>Ziehen Sie die Leiste an den Bildschirmrand. Oder klicken Sie auf „Ausblenden“. Dann beenden Sie die Aufnahme im Aufnahme-Fenster mit „Stopp“.</td></tr>
+    </tbody>
+  </table>
+</div>
+<!--GUIDE:END-->
+</div>
+</body>
+</html>
