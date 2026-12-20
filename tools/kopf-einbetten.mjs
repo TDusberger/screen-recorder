@@ -7,6 +7,7 @@
 //   <!--KOPF:STIL:BEGIN--> … <!--KOPF:STIL:END-->               kopf.css als eigener <style>-Block vor dem Stil der Seite
 //   <!--KOPF:HTML:BEGIN--> … <!--KOPF:HTML:END-->               kopfHtml({ sprache: "de", aktuell: "screen-recorder" })
 //   <!--KOPF:VERHALTEN:BEGIN--> … <!--KOPF:VERHALTEN:END-->     kopf-verhalten.ts ohne Typen als IIFE mit Aufruf von kopfStarten()
+//   <!--KOPF:QUELLCODE:BEGIN--> … <!--KOPF:QUELLCODE:END-->     Fußzeilen-Link „Quellcode (MIT)“: quellcodeLinkHtml("screen-recorder") (Adresse aus apps.ts)
 //
 //   npm run kopf-einbetten              → index.html aktualisieren, danach CSP-Hashes neu (tools/csp-hashes.mjs)
 //   npm run kopf-einbetten -- --check   → nur prüfen (Exit-Code 1, wenn index.html nicht dem Stand entspricht)
@@ -53,15 +54,16 @@ export function verhaltenAlsSkript(quelltext) {
   return skript;
 }
 
-/** Die vier Bausteine aus dem Modul. */
+/** Die fünf Bausteine aus dem Modul. */
 export async function bausteine() {
-  const { kopfHtml } = await import(pathToFileURL(path.join(KOPF_ORDNER, 'kopf.ts')).href);
+  const { kopfHtml, quellcodeLinkHtml } = await import(pathToFileURL(path.join(KOPF_ORDNER, 'kopf.ts')).href);
   const farbschema = lesen('farbschema.js');
   return {
     FARBSCHEMA: `<script>\n${sicher(farbschema, 'script', 'farbschema.js')}</script>`,
     STIL: `<style>\n${sicher(lesen('kopf.css'), 'style', 'kopf.css')}</style>`,
     HTML: lf(kopfHtml({ sprache: 'de', aktuell: APP_ID })),
     VERHALTEN: `<script>\n${sicher(verhaltenAlsSkript(lesen('kopf-verhalten.ts')), 'script', 'kopf-verhalten.ts')}</script>`,
+    QUELLCODE: quellcodeLinkHtml(APP_ID),
   };
 }
 

@@ -615,6 +615,11 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
   .fuss__nav a, .fuss__nav .linkbtn { padding: 0 12px; font-weight: 400; }
   .fuss__nav a:hover, .fuss__nav .linkbtn:hover:not(:disabled), .lizenzen summary:hover { color: var(--kupfer-hell); background: none; }
   .lizenzen summary { cursor: pointer; width: max-content; }
+  /* „Lizenzen“ und „Quellcode (MIT)“ nebeneinander; geöffnete Lizenzen nehmen die ganze Breite */
+  .fuss__offen { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 20px; }
+  .lizenzen[open] { flex-basis: 100%; }
+  .fuss__quellcode { display: inline-flex; align-items: center; min-height: 44px; color: var(--petrol-text); text-decoration: underline; text-underline-offset: 0.18em; }
+  .fuss__quellcode:hover { color: var(--kupfer-hell); }
   .lizenzen p { margin: 4px 0 8px; max-width: 70ch; }
   .lizenztext { margin: 0 0 12px; max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: .8rem; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
   @media (max-width: 640px) {
@@ -894,6 +899,7 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
   <div class="fuss__innen">
     <div class="fuss__links">
       <p class="fuss__text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg><span>Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.</span></p>
+      <div class="fuss__offen">
       <details class="lizenzen" id="lizenzen">
         <summary>Lizenzen</summary>
         <p>Dieses Werkzeug enthält <b>Mediabunny</b> 1.65.2 (Teilmenge: MP4-Demuxer, MP4-Muxer, Paket-Ein-/Ausgabe), © Vanilagy und Mitwirkende, lizenziert unter der <b>Mozilla Public License 2.0</b>. Der Code ist unverändert, nur gebündelt und minifiziert.</p>
@@ -1091,6 +1097,10 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         <p>Weitere Abhängigkeiten sind im ausgelieferten Code nicht enthalten.</p>
       </details>
+<!--KOPF:QUELLCODE:BEGIN-->
+<a class="fuss__quellcode" href="https://github.com/TDusberger/screen-recorder" rel="noopener">Quellcode (MIT)</a>
+<!--KOPF:QUELLCODE:END-->
+      </div>
     </div>
     <div class="fuss__rechts">
       <p class="fuss__copy"><span>© <span id="jahr">2026</span> Thorsten Dusberger</span></p>

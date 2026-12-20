@@ -22,8 +22,8 @@ export async function ausfuehren({ url, browser }) {
   const soll = await einbetten(html);
   g.pruefe('index.html enthält genau den Stand von „npm run kopf-einbetten“ (Prüfmodus)', soll === html, 'bitte „npm run kopf-einbetten“ ausführen');
   g.pruefe('kopf-einbetten ist idempotent (zweimal angewandt = einmal angewandt)', (await einbetten(soll)) === soll);
-  const marken = ['FARBSCHEMA', 'STIL', 'HTML', 'VERHALTEN'].map((n) => [n, html.split(`<!--KOPF:${n}:BEGIN-->`).length - 1, html.split(`<!--KOPF:${n}:END-->`).length - 1]);
-  g.pruefe('Je Baustein genau ein Markierungspaar (FARBSCHEMA, STIL, HTML, VERHALTEN)', marken.every(([, a, e]) => a === 1 && e === 1), JSON.stringify(marken));
+  const marken = ['FARBSCHEMA', 'STIL', 'HTML', 'VERHALTEN', 'QUELLCODE'].map((n) => [n, html.split(`<!--KOPF:${n}:BEGIN-->`).length - 1, html.split(`<!--KOPF:${n}:END-->`).length - 1]);
+  g.pruefe('Je Baustein genau ein Markierungspaar (FARBSCHEMA, STIL, HTML, VERHALTEN, QUELLCODE)', marken.every(([, a, e]) => a === 1 && e === 1), JSON.stringify(marken));
   const lf = (s) => s.replace(/\r\n/g, '\n');
   const zwischen = (n) => html.slice(html.indexOf(`<!--KOPF:${n}:BEGIN-->`), html.indexOf(`<!--KOPF:${n}:END-->`));
   g.pruefe('farbschema.js und kopf.css byte-gleich eingebettet (je eigener Block)',

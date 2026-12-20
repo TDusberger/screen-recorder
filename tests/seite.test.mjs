@@ -110,9 +110,35 @@ export async function ausfuehren({ url, browser }) {
     g.pruefe('Mikrofonliste gefüllt', (await page.locator('#micSelect option').count()) > 0);
 
     g.abschnitt('Datenschutz und Links');
-    const fuss = await page.$$eval('footer a', (as) => as.map((a) => ({ href: a.href, text: a.textContent.trim(), target: a.target, rel: a.rel })));
+    const fuss = await page.$$eval('footer .fuss__nav a', (as) => as.map((a) => ({ href: a.href, text: a.textContent.trim(), target: a.target, rel: a.rel })));
     g.pruefe('Fußzeile verlinkt Impressum und Datenschutzerklärung auf www.dusberger.com (Reihenfolge wie auf der Startseite)',
       fuss.length === 2 && fuss[0].href === IMPRESSUM && fuss[1].href === DATENSCHUTZ, fuss.map((a) => a.href).join(' | '));
+    {
+      // Auftrag 09: „Quellcode (MIT)“ direkt nach „Lizenzen“, Adresse aus apps.ts, selber Tab (beim Aufnehmen warnt beforeunload), Kontrast in beiden Schemata
+      const { APPS } = await import('../src/gemeinsam/kopf/apps.ts');
+      const repo = APPS.find((a) => a.id === 'screen-recorder').quellcode;
+      const alle = await page.$$eval('footer a', (as) => as.map((a) => a.getAttribute('href')));
+      const q = await page.$$eval('footer a.fuss__quellcode', (as) => as.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.rel,
+        nach: a.previousElementSibling?.id, h: a.getBoundingClientRect().height })));
+      g.pruefe(`Fußzeile: „Quellcode (MIT)“ direkt nach „Lizenzen“ auf ${repo} (aus apps.ts), selber Tab, rel="noopener", Ziel ≥ 44 px; sonst nur Impressum und Datenschutz`,
+        repo === 'https://github.com/TDusberger/screen-recorder' && q.length === 1 && q[0].text === 'Quellcode (MIT)' && q[0].href === repo && q[0].target === null && q[0].rel === 'noopener' &&
+          q[0].nach === 'lizenzen' && q[0].h >= 44 && alle.length === 3, JSON.stringify({ q, alle }));
+      const vorher = await page.evaluate(() => document.documentElement.getAttribute('data-farbschema'));
+      for (const schema of ['dunkel', 'hell']) {
+        const k = await page.evaluate((s) => {
+          document.documentElement.setAttribute('data-farbschema', s);
+          const rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
+          const lum = (c) => { const k = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * k[0] + 0.7152 * k[1] + 0.0722 * k[2]; };
+          let e = document.querySelector('.fuss__quellcode'), hg = 'rgba(0, 0, 0, 0)';
+          const fg = getComputedStyle(e).color;
+          while (e && /rgba\(0, 0, 0, 0\)|transparent/.test(hg)) { hg = getComputedStyle(e).backgroundColor; e = e.parentElement; }
+          const [a, b] = [lum(rgb(fg)), lum(rgb(hg))].sort((x, y) => y - x);
+          return { fg, hg, k: (a + 0.05) / (b + 0.05) };
+        }, schema);
+        g.pruefe(`${schema === 'hell' ? 'Hell' : 'Dunkel'}: „Quellcode (MIT)“ Kontrast ≥ 4,5:1 (${k.fg} auf ${k.hg}: ${k.k.toFixed(2)}:1)`, k.k >= 4.5);
+      }
+      await page.evaluate((v) => v === null ? document.documentElement.removeAttribute('data-farbschema') : document.documentElement.setAttribute('data-farbschema', v), vorher);
+    }
     const fussText = (await page.textContent('footer.fuss')).replace(/\s+/g, ' ');
     g.pruefe('Fußzeile wie die Startseite: „© <aktuelles Jahr> Thorsten Dusberger“, Lizenzen, eigener Satz zur lokalen Verarbeitung; kein „Fragen, Fehler …“-Satz',
       (await page.textContent('.fuss__copy')).trim() === `© ${new Date().getFullYear()} Thorsten Dusberger` && (await page.$('#lizenzen > summary')) !== null &&
@@ -174,6 +200,9 @@ export async function ausfuehren({ url, browser }) {
       farbe.kopf === 'rgb(3, 12, 13)' && farbe.fuss === 'rgb(15, 59, 61)' && farbe.start === 'rgb(232, 185, 138)' && farbe.startText === 'rgb(15, 59, 61)' &&
         farbe.fussText === 'rgb(255, 255, 255)' && farbe.fussLink === 'rgb(195, 213, 211)' && farbe.rec === '#c62828' && farbe.schema === 'dark' && farbe.themenfarbe === '#030c0d', JSON.stringify(farbe));
     await page.locator('#lizenzen > summary').focus();
+    await page.keyboard.press('Tab');
+    const fq = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return { text: a.textContent.trim(), stil: s.outlineStyle, farbe: s.outlineColor, breite: parseFloat(s.outlineWidth) }; });
+    g.pruefe('Fußzeile: nach „Lizenzen“ folgt per Tab „Quellcode (MIT)“ mit sichtbarem Fokusrahmen (≥ 2 px, helles Kupfer)', fq.text === 'Quellcode (MIT)' && fq.stil === 'solid' && fq.breite >= 2 && fq.farbe === 'rgb(232, 185, 138)', JSON.stringify(fq));
     await page.keyboard.press('Tab');
     const fokus = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return { text: a.textContent.trim(), stil: s.outlineStyle, farbe: s.outlineColor, breite: parseFloat(s.outlineWidth) }; });
     g.pruefe('Fokusrahmen (Tastatur) auf Petrol in hellem Kupfer (#E8B98A), mindestens 2 px', fokus.text === 'Datenschutz-Hinweis' && fokus.stil === 'solid' && fokus.farbe === 'rgb(232, 185, 138)' && fokus.breite >= 2, JSON.stringify(fokus));
