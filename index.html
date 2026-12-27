@@ -4,92 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bildschirmaufnahme</title>
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#030c0d">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f3f2">
 <link rel="preload" href="/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Favicon „Schlüsselloch“ wie www.dusberger.com (favicon.svg), als data:-SVG eingebettet (CSP img-src data:) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3b3d'/%3E%3Cg transform='translate(4 4) scale(0.24)'%3E%3Crect x='14' y='14' width='72' height='72' rx='20' fill='none' stroke='%23ffffff' stroke-width='8'/%3E%3Ccircle cx='50' cy='43' r='11' fill='%23e8b98a'/%3E%3Cpath d='M44.5 50 L40 70 H60 L55.5 50 Z' fill='%23e8b98a'/%3E%3C/g%3E%3C/svg%3E">
 <!-- Gemeinsame Kopfleiste (src/gemeinsam/kopf): Bausteine zwischen den KOPF-Markierungen setzt
      „npm run kopf-einbetten“ ein (tools/kopf-einbetten.mjs) – nicht von Hand ändern. -->
-<!-- Farbschema ohne Aufblitzen: gespeicherte Wahl vor dem CSS setzen (farbschema.js, unverändert) -->
-<!--KOPF:FARBSCHEMA:BEGIN-->
-<script>
-// Läuft synchron im <head>, vor dem CSS: setzt eine gespeicherte Hell/Dunkel-Wahl, bevor die Seite
-// gezeichnet wird (kein Aufblitzen der falschen Farbe). Ohne gespeicherte Wahl gilt das dunkle
-// Schema (Standard im CSS, unabhängig von der Systemeinstellung). Markiert außerdem, dass
-// JavaScript läuft (Klasse „js“). Gespeichert wird nur „hell“ oder „dunkel“ in localStorage – keine
-// Cookies. Teil des Moduls gemeinsam/kopf: als eigene Datei vom eigenen Server laden (CSP
-// script-src 'self') oder, wo die CSP mit Hashes arbeitet, unverändert einbetten.
-(function () {
-  var html = document.documentElement;
-  html.classList.add("js");
-  try {
-    var wahl = localStorage.getItem("farbschema");
-    if (wahl === "hell" || wahl === "dunkel") html.setAttribute("data-farbschema", wahl);
-  } catch (e) {
-    /* localStorage gesperrt: dunkles Standardschema gilt */
-  }
-})();
-</script>
-<!--KOPF:FARBSCHEMA:END-->
 <!--KOPF:STIL:BEGIN-->
 <style>
 /* Gemeinsame Kopfleiste (www.dusberger.com und alle Werkzeuge). Teil des Moduls gemeinsam/kopf –
    nur in dusberger-com ändern, danach `npm run kopf-verteilen` (siehe LIESMICH.md).
-   Farbschema: Standard dunkel; data-farbschema="hell" am <html> schaltet auf hell.
+   Nur ein (helles) Erscheinungsbild: Schieferblau #1F3A5F auf hellem Grund, kein Dunkelmodus.
    Alle Klassen und Variablen beginnen mit „dk-“. Die Seite kann setzen:
-   --dk-breite (Inhaltsbreite), --dk-rand (seitlicher Abstand). Schriften: Inter und Source Serif 4
-   (bringt jede Seite selbst lokal mit). */
+   --dk-breite (Inhaltsbreite), --dk-rand (seitlicher Abstand), --dk-start-oben (Abstand der
+   Kopfleiste vom oberen Rand auf der Startseite, solange sie nicht mitläuft).
+   Schriften: Inter (Text) und Outfit 500 (Marke, Überschriften im Menü) – bringt jede Seite selbst
+   lokal mit; fehlt Outfit, greift Inter. */
 
 :root {
-  /* Helles Schema („Morgendunst“) */
-  --dk-kopf-hg: #dfe9e6;
-  --dk-kopf-text: #0f3b3d;
-  --dk-pill: rgb(15 59 61 / 0.08);
-  --dk-pill-hover: rgb(15 59 61 / 0.16);
-  --dk-schalter-an-hg: #0f3b3d;
-  --dk-schalter-an-text: #ffffff;
-  --dk-schalter-aus-text: #0f3b3d;
-  --dk-fokus: #9a5414;
-  --dk-trennlinie: rgb(15 59 61 / 0.18);
-  --dk-oben-hg: #0f3b3d;
-  --dk-oben-text: #ffffff;
-}
-/* Dunkles Schema – Standard, solange nicht „hell“ gewählt ist */
-:root:not([data-farbschema="hell"]) {
-  --dk-kopf-hg: #030c0d;
-  --dk-kopf-text: #ffffff;
-  --dk-pill: rgb(255 255 255 / 0.08);
-  --dk-pill-hover: rgb(255 255 255 / 0.16);
-  --dk-schalter-an-hg: #e9efed;
-  --dk-schalter-an-text: #0f3b3d;
-  --dk-schalter-aus-text: #c3d5d3;
-  --dk-fokus: #e8b98a;
-  --dk-trennlinie: rgb(195 213 211 / 0.22);
-  --dk-oben-hg: #e8b98a;
-  --dk-oben-text: #0f3b3d;
+  --dk-blau: #1f3a5f;
+  --dk-text: #151a23;
+  --dk-text-2: #394150;
+  --dk-neben: #5d6574;
+  --dk-flaeche: #e8edf3;
+  --dk-flaeche-2: #d5deea;
+  --dk-grund: #f2f3f2;
+  --dk-weiss: #ffffff;
+  --dk-fokus: #1f3a5f;
+  --dk-hover: rgb(31 58 95 / 0.08);
+  --dk-trennlinie: rgb(31 58 95 / 0.14);
+  --dk-glas: rgb(255 255 255 / 0.72);
+  --dk-glas-deckend: #f7f8f9;
 }
 
 .dk-kopf,
 .dk-vollmenue {
-  --dk-petrol: #0f3b3d;
-  --dk-kupfer-hell: #e8b98a;
-  --dk-weiss: #ffffff;
-  --dk-nacht: #061718;
-  --dk-nacht-leise: #a8bcb8;
-  --dk-nacht-bald: #8fa9a4;
-  /* Geplante Werkzeuge: neutrales Grau ohne Grünstich (Menüs sind immer dunkel) */
-  --dk-grau-bald: #8e9291;
   --dk-schrift: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --dk-schrift-titel: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --dk-schrift-titel: "Outfit", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   font-family: var(--dk-schrift);
   line-height: 1.5;
+  color: var(--dk-blau);
 }
 .dk-kopf *,
 .dk-vollmenue * { box-sizing: border-box; }
 .dk-kopf :focus-visible,
-.dk-vollmenue :focus-visible { outline: 2px solid var(--dk-fokus); outline-offset: 3px; border-radius: 2px; }
+.dk-vollmenue :focus-visible,
+.dk-nach-oben:focus-visible { outline: 2px solid var(--dk-fokus); outline-offset: 3px; border-radius: 4px; }
 .dk-aufklapp[hidden],
 .dk-vollmenue[hidden] { display: none !important; }
 html:not(.js) .dk-nur-mit-js { display: none !important; }
@@ -98,46 +61,61 @@ html.dk-menue-offen { overflow: hidden; }
 
 .dk-icon { display: block; flex: none; width: 24px; height: 24px; }
 .dk-icon--winkel { width: 14px; height: 14px; stroke-width: 2.5; transition: transform 0.15s; }
-.dk-icon--schalter { width: 18px; height: 18px; }
 
 /* ---------- Kopfleiste ---------- */
-.dk-kopf { position: relative; z-index: 5; background: var(--dk-kopf-hg); color: var(--dk-kopf-text); }
-.dk-kopf--szene { position: absolute; top: 0; left: 0; right: 0; background: transparent; }
+.dk-kopf { position: relative; z-index: 5; background: transparent; }
+/* Startseite: liegt oben auf dem Glaskasten (die Seite lässt dafür Platz) */
+.dk-kopf--start { position: absolute; top: 0; left: 0; right: 0; }
 /* Mitlaufende Kopfleiste (nur mit JavaScript; ohne JS bleibt sie normal oben):
    - in den Seitenfluss eingebettet: position sticky – kein Layout-Sprung beim Ein-/Ausblenden;
-   - über der Nachtszene der Startseite: fixed (lag ohnehin über der Szene, ganz oben transparent).
-   kopf-verhalten.ts setzt dk-kopf--abgesetzt (gescrollt: deckend + Trennlinie) und
-   dk-kopf--versteckt (beim Herunterscrollen nach oben aus dem Bild). */
+   - auf der Startseite: fixed (liegt ohnehin über dem Glaskasten).
+   kopf-verhalten.ts setzt dk-kopf--abgesetzt (gescrollt: schmale Leiste aus hellem Glas mit
+   Trennlinie) und dk-kopf--versteckt (beim Herunterscrollen nach oben aus dem Bild). */
 html.js .dk-kopf { position: sticky; top: 0; z-index: 15; transition: transform 0.25s ease, background-color 0.2s ease; }
-html.js .dk-kopf--szene { position: fixed; }
-html.js .dk-kopf--abgesetzt { background: var(--dk-kopf-hg); box-shadow: 0 1px 0 var(--dk-trennlinie); }
+html.js .dk-kopf--start { position: fixed; }
+html.js .dk-kopf--abgesetzt {
+  background: var(--dk-glas);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--dk-trennlinie);
+}
+/* Ohne backdrop-filter: deckend hell (Text bleibt sicher lesbar) */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html.js .dk-kopf--abgesetzt { background: var(--dk-glas-deckend); }
+}
 html.js .dk-kopf--versteckt { transform: translateY(-100%); box-shadow: none; }
 .dk-kopf__innen {
   width: 100%;
-  max-width: var(--dk-breite, clamp(960px, 62vw, 1600px));
+  max-width: var(--dk-breite, 1200px);
   margin-inline: auto;
-  padding: 24px var(--dk-rand, clamp(20px, 4vw, 48px));
+  /* In den Werkzeugen und auf Unterseiten (sticky) von Anfang an schmal – beim Mitlaufen ändert sich
+     die Höhe nicht, sonst spränge der Inhalt */
+  padding: 12px var(--dk-rand, clamp(20px, 4vw, 40px));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 16px;
 }
-.dk-marke { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--dk-kopf-text); text-decoration: none; }
-.dk-marke:hover { color: var(--dk-kopf-text); }
+.dk-kopf--start .dk-kopf__innen { padding-top: var(--dk-start-oben, 20px); padding-bottom: 20px; }
+/* Startseite, mitlaufend: schmale Leiste (fixed – kein Layout-Sprung) */
+html.js .dk-kopf--start.dk-kopf--abgesetzt .dk-kopf__innen { padding-top: 8px; padding-bottom: 8px; }
+
+.dk-marke { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--dk-blau); text-decoration: none; }
+.dk-marke:hover { color: var(--dk-blau); }
 .dk-marke__zeichen {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--dk-petrol);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--dk-blau);
 }
-.dk-marke__logo { display: block; width: 30px; height: 30px; }
-.dk-marke__name { font-family: var(--dk-schrift-titel); font-weight: 600; font-size: 20px; line-height: 1.2; white-space: nowrap; }
-/* Unter 430 px nur „Dusberger“; „ · Werkzeuge“ bleibt für Screenreader im Linknamen */
+.dk-marke__logo { display: block; width: 20px; height: 24px; }
+.dk-marke__name { font-family: var(--dk-schrift-titel); font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: 0.02em; white-space: nowrap; }
+/* Unter 430 px nur „Dusberger“; „ · Tools“ bleibt für Screenreader im Linknamen */
 @media (max-width: 429.98px) {
   .dk-marke__zusatz {
     position: absolute;
@@ -152,175 +130,164 @@ html.js .dk-kopf--versteckt { transform: translateY(-100%); box-shadow: none; }
   }
 }
 
-.dk-kopf__nav { display: flex; gap: 8px; align-items: center; }
+.dk-kopf__nav { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .dk-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   height: 44px;
-  padding: 0 16px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 10px;
-  background: var(--dk-pill);
-  color: var(--dk-kopf-text);
-  font: 600 15px/1 var(--dk-schrift);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dk-blau);
+  font: 400 15px/1 var(--dk-schrift);
   text-decoration: none;
   cursor: pointer;
 }
-.dk-pill:hover { background: var(--dk-pill-hover); color: var(--dk-kopf-text); }
-.dk-pill--werkzeuge[aria-expanded="true"] { background: var(--dk-kupfer-hell); color: var(--dk-petrol); }
+.dk-pill:hover { background: var(--dk-hover); color: var(--dk-blau); }
+.dk-pill--werkzeuge[aria-expanded="true"] { background: var(--dk-hover); }
 .dk-pill--werkzeuge[aria-expanded="true"] .dk-icon--winkel { transform: rotate(180deg); }
+.dk-pill--kontakt { margin-left: 8px; padding: 0 22px; border: 1.5px solid var(--dk-blau); font-weight: 500; }
+.dk-pill--kontakt:hover { background: var(--dk-blau); color: var(--dk-weiss); }
 
-.dk-kopf__rechts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.dk-schalter { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--dk-pill); }
-.dk-schalter__knopf {
+/* Sprachwahl DE | EN als Segment */
+/* Rand innen (box-shadow), damit Segment und Knöpfe 44 px hoch sind wie die übrigen Bedienelemente */
+.dk-segment { display: inline-flex; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1.5px rgb(31 58 95 / 0.35); }
+.dk-segment--kopf { margin-left: 8px; }
+.dk-segment__knopf {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
+  min-width: 48px;
   height: 44px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--dk-schalter-aus-text);
-  font: 600 14px/1 var(--dk-schrift);
+  padding: 0 14px;
+  color: var(--dk-blau);
+  font: 500 14px/1 var(--dk-schrift);
   text-decoration: none;
-  cursor: pointer;
 }
-.dk-schalter__knopf:hover { color: var(--dk-kopf-text); background: var(--dk-pill-hover); }
-.dk-schalter__knopf[aria-current="page"],
-.dk-schalter__knopf[aria-pressed="true"],
-.dk-schalter__knopf[aria-current="page"]:hover,
-.dk-schalter__knopf[aria-pressed="true"]:hover { background: var(--dk-schalter-an-hg); color: var(--dk-schalter-an-text); }
+.dk-segment__knopf:hover { background: var(--dk-hover); color: var(--dk-blau); }
+.dk-segment__knopf[aria-current="page"],
+.dk-segment__knopf[aria-current="page"]:hover { background: var(--dk-blau); color: var(--dk-weiss); font-weight: 600; }
+.dk-segment__knopf:focus-visible { outline-offset: -4px; }
 
 .dk-menueknopf {
   display: none;
   align-items: center;
-  height: 48px;
+  height: 44px;
   padding: 0 22px;
   border: 0;
-  border-radius: 12px;
-  background: var(--dk-kupfer-hell);
-  color: var(--dk-petrol);
-  font: 600 16px/1 var(--dk-schrift);
+  border-radius: 999px;
+  background: var(--dk-blau);
+  color: var(--dk-weiss);
+  font: 500 15px/1 var(--dk-schrift);
   cursor: pointer;
 }
-.dk-menueknopf:hover { background: #f0cba6; }
-/* Unter 1000 px: nur Logo und „Menü“ in einer Zeile; Navigation, Sprache und Hell/Dunkel im Vollbild-Menü */
+.dk-menueknopf:hover { background: #2a4b77; }
+/* Unter 1000 px: nur Logo und „Menü“ in einer Zeile; Navigation und Sprache im Vollbild-Menü */
 @media (max-width: 999.98px) {
-  html.js .dk-kopf__nav,
-  html.js .dk-kopf__rechts { display: none; }
+  html.js .dk-kopf__nav { display: none; }
   html.js .dk-menueknopf { display: inline-flex; }
   html.js .dk-kopf__innen { flex-wrap: nowrap; }
   html.js .dk-marke { min-width: 0; }
 }
 
-/* ---------- Aufklappmenü „Werkzeuge“ (immer dunkel wie im Entwurf) ---------- */
+/* ---------- Aufklappmenü „Werkzeuge“ (hell, vollständig deckend) ---------- */
 .dk-aufklapp {
   position: absolute;
   z-index: 6;
-  top: calc(100% - 8px);
+  top: calc(100% - 4px);
   left: 50%;
   transform: translateX(-50%);
-  width: min(calc(100% - 2 * var(--dk-rand, clamp(20px, 4vw, 48px))), clamp(1100px, 70vw, 1800px));
-  padding: clamp(24px, 2vw, 48px);
-  border-radius: 18px;
-  background: #061718; /* vollständig deckend */
-  border: 1px solid rgb(195 213 211 / 0.18);
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
-  color: var(--dk-weiss);
-  --dk-fokus: var(--dk-kupfer-hell);
+  /* so breit wie der Inhalt der Seite (--dk-breite abzüglich Rand) – bündig mit Logo und Überschrift */
+  width: calc(min(100%, var(--dk-breite, 1200px)) - 2 * var(--dk-rand, clamp(20px, 4vw, 40px)));
+  padding: clamp(24px, 2.4vw, 40px);
+  border-radius: 24px;
+  background: var(--dk-weiss);
+  border: 1px solid var(--dk-flaeche-2);
+  box-shadow: 0 24px 60px rgb(31 58 95 / 0.16);
+  color: var(--dk-text);
   text-align: left;
 }
-.dk-aufklapp__innen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 28px 32px; }
+.dk-aufklapp__innen { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 28px 32px; }
 .dk-menue__kategorie { display: flex; flex-direction: column; gap: 10px; }
-.dk-menue__kategoriename { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dk-kupfer-hell); }
-.dk-menue__liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.dk-menue__kategoriename { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dk-blau); }
+.dk-menue__liste { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .dk-menue__link {
   display: flex;
   flex-direction: column;
   gap: 2px;
   padding: 10px 12px;
   margin: 0 -12px;
-  border-radius: 10px;
-  color: var(--dk-weiss);
+  border-radius: 12px;
+  color: var(--dk-text);
   text-decoration: none;
 }
-.dk-menue__link:hover { background: rgb(255 255 255 / 0.06); color: var(--dk-weiss); }
+.dk-menue__link:hover { background: var(--dk-flaeche); color: var(--dk-text); }
 .dk-menue__link:hover .dk-menue__name { text-decoration: underline; text-underline-offset: 0.2em; }
-.dk-menue__link[aria-current="page"] { background: rgb(232 185 138 / 0.1); box-shadow: inset 3px 0 0 var(--dk-kupfer-hell); }
-.dk-menue__name { font-size: clamp(17px, 16px + 0.15vw, 20px); font-weight: 600; }
-.dk-menue__kurz { font-size: 14px; line-height: 1.45; color: var(--dk-nacht-leise); }
+.dk-menue__link[aria-current="page"] { background: var(--dk-flaeche); box-shadow: inset 3px 0 0 var(--dk-blau); }
+.dk-menue__name { font-size: 17px; font-weight: 500; }
+.dk-menue__kurz { font-size: 14px; line-height: 1.45; color: var(--dk-neben); }
 .dk-menue__etikett,
-.dk-menue__aktuell { margin-left: 6px; padding: 1px 8px; border: 1px solid rgb(195 213 211 / 0.35); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--dk-nacht-leise); white-space: nowrap; }
-.dk-menue__aktuell { border-color: var(--dk-kupfer-hell); color: var(--dk-kupfer-hell); }
-/* Geplante Werkzeuge: neutrales Grau, kleiner als fertige Werkzeuge, kein Link, kein Hover */
-.dk-menue__bald { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 15px; font-weight: 400; color: var(--dk-grau-bald); }
+.dk-menue__aktuell { margin-left: 6px; padding: 1px 8px; border: 1px solid var(--dk-flaeche-2); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--dk-neben); white-space: nowrap; }
+.dk-menue__aktuell { border-color: var(--dk-blau); color: var(--dk-blau); }
+/* Angekündigte Werkzeuge: Nebentext-Grau, kleiner als fertige, kein Link, kein Hover */
+.dk-menue__bald { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 2px 0; font-size: 15px; font-weight: 400; color: var(--dk-neben); }
 .dk-menue__baldetikett { padding: 0 7px; border: 1px solid currentColor; border-radius: 999px; font-size: 12px; line-height: 1.5; font-weight: 500; white-space: nowrap; }
 
-/* ---------- Vollbild-Menü (unter 1000 px, immer dunkel) ---------- */
+/* ---------- Vollbild-Menü (unter 1000 px, hell) ---------- */
 .dk-vollmenue {
   position: fixed;
   inset: 0;
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding: 24px var(--dk-rand, clamp(20px, 4vw, 48px)) 40px;
+  gap: 28px;
+  padding: 20px var(--dk-rand, clamp(20px, 4vw, 40px)) 40px;
   overflow: auto;
-  background: var(--dk-nacht);
-  color: var(--dk-weiss);
+  background: var(--dk-grund);
   text-align: left;
-  /* Schalter im Menü mit den dunklen Werten, unabhängig vom Schema der Seite */
-  --dk-fokus: var(--dk-kupfer-hell);
-  --dk-kopf-text: #ffffff;
-  --dk-pill: rgb(255 255 255 / 0.08);
-  --dk-pill-hover: rgb(255 255 255 / 0.16);
-  --dk-schalter-an-hg: #e9efed;
-  --dk-schalter-an-text: #0f3b3d;
-  --dk-schalter-aus-text: #c3d5d3;
 }
 .dk-vollmenue__kopf { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .dk-vollmenue__marke {
   min-width: 0;
   font-family: var(--dk-schrift-titel);
-  font-weight: 600;
-  font-size: clamp(16px, 4.4vw, 20px);
+  font-weight: 500;
+  font-size: clamp(18px, 5vw, 22px);
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
-.dk-vollmenue__einstellungen { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.dk-vollmenue__sprache,
 .dk-vollmenue__zu {
   display: inline-flex;
   align-items: center;
-  height: 48px;
-  padding: 0 18px;
-  border-radius: 12px;
-  font: 600 15px/1 var(--dk-schrift);
-  text-decoration: none;
+  height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dk-blau);
+  color: var(--dk-weiss);
+  font: 500 15px/1 var(--dk-schrift);
   cursor: pointer;
 }
-.dk-vollmenue__sprache { border: 1px solid rgb(255 255 255 / 0.3); color: var(--dk-weiss); }
-.dk-vollmenue__sprache:hover { color: var(--dk-kupfer-hell); }
-.dk-vollmenue__zu { border: 0; padding: 0 22px; background: var(--dk-kupfer-hell); color: var(--dk-petrol); font-size: 16px; }
-.dk-vollmenue__nav { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
-.dk-vollmenue__haupt { flex: 1 1 260px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.dk-segment--voll { align-self: flex-start; }
+.dk-vollmenue__nav { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.dk-vollmenue__haupt { flex: 1 1 260px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .dk-vollmenue__haupt a {
   display: inline-block;
   min-height: 44px;
   font-family: var(--dk-schrift-titel);
-  font-size: clamp(36px, 25.6px + 3vw, 72px);
+  font-weight: 300;
+  font-size: clamp(34px, 24px + 3vw, 60px);
   line-height: 1.2;
-  color: var(--dk-weiss);
+  color: var(--dk-blau);
   text-decoration: none;
 }
-.dk-vollmenue__haupt a:hover { color: var(--dk-kupfer-hell); }
-.dk-vollmenue__kategorien { flex: 999 1 560px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 32px 28px; }
+.dk-vollmenue__haupt a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.dk-vollmenue__kategorien { flex: 999 1 560px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 28px; }
 .dk-vollmenue .dk-menue__link { padding: 6px 12px; min-height: 44px; justify-content: center; }
-.dk-vollmenue .dk-menue__name { font-size: 19px; font-weight: 400; }
-.dk-vollmenue .dk-menue__bald { font-size: 15px; }
-.dk-vollmenue__lokal { margin: auto 0 0; font-size: 14px; color: var(--dk-nacht-bald); }
+.dk-vollmenue .dk-menue__link:hover { background: var(--dk-flaeche); }
+.dk-vollmenue .dk-menue__name { font-size: 18px; font-weight: 400; }
+.dk-vollmenue__lokal { margin: auto 0 0; font-size: 14px; color: var(--dk-neben); }
 
 /* ---------- Knopf „Nach oben“ (erscheint nach mehr als einer Fensterhöhe Scrollweg) ----------
    Abstand nach unten: kopf-verhalten.ts setzt --dk-unten-belegt auf die Höhe sichtbarer Leisten am
@@ -338,14 +305,13 @@ html.js .dk-kopf--versteckt { transform: translateY(-100%); box-shadow: none; }
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--dk-oben-hg);
-  color: var(--dk-oben-text);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+  background: var(--dk-blau);
+  color: var(--dk-weiss);
+  box-shadow: 0 6px 18px rgb(31 58 95 / 0.28);
   cursor: pointer;
 }
 .dk-nach-oben[hidden] { display: none; }
-.dk-nach-oben:hover { filter: brightness(1.08); }
-.dk-nach-oben:focus-visible { outline: 2px solid var(--dk-fokus); outline-offset: 3px; }
+.dk-nach-oben:hover { background: #2a4b77; }
 .dk-icon--hoch { width: 22px; height: 22px; }
 html.dk-menue-offen .dk-nach-oben { display: none; }
 
@@ -356,9 +322,8 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
 </style>
 <!--KOPF:STIL:END-->
 <style>
-  /* Farben wie www.dusberger.com (Petrol & Kupfer). Standard dunkel (unabhängig von
-     prefers-color-scheme); hell nur bei data-farbschema="hell" (Schalter der gemeinsamen Kopfleiste,
-     localStorage „farbschema“).
+  /* Eigene Farben (Petrol & Kupfer), nur helles Erscheinungsbild: Der Dunkelmodus ist mit der hellen
+     gemeinsamen Kopfleiste entfallen (Auftrag 09 der Startseite: kein data-farbschema, kein farbschema.js).
      Statusfarben bedeutungsgleich: Aufnahme-Rot, Pegel grün/gelb/rot, Meldungen grün/gelb/rot. */
   /* Schriften wie www.dusberger.com, selbst gehostet unter /fonts/ (CSP: font-src 'self') */
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
@@ -366,6 +331,8 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); }
   @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
+  /* Outfit 500: Marke der gemeinsamen Kopfleiste */
+  @font-face { font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/outfit-latin-500-normal.woff2") format("woff2"); }
   :root {
     --petrol: #0f3b3d;
     --petrol-hover: #164c4e;
@@ -409,45 +376,6 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
     --dk-rand: 16px;
     color-scheme: light;
   }
-  /* Dunkles Schema (wie www.dusberger.com) – Standard, solange nicht „hell“ gewählt ist (unabhängig von
-     der Systemeinstellung). Aufnahme-Rot und Pegelfarben bleiben unverändert. */
-  :root:not([data-farbschema="hell"]) {
-    --hg-hover: #133a3c;
-    --fokus: #e8b98a;
-    --bg: #071a1b;
-    --card: #0c2b2d;
-    --text: #e9efed;
-    --muted: #a8bcb8;
-    --border: rgba(195, 213, 211, .2);
-    --accent: #e8b98a;
-    --accent-hover: #f0cba6;
-    --accent-text: #0f3b3d;
-    --warn-bg: #332a0c;
-    --warn-border: #8a6d1f;
-    --warn-text: #f4d58a;
-    --err-bg: #3b1714;
-    --err-border: #c0473a;
-    --err-text: #ffb4a8;
-    --info-bg: #0f3234;
-    --info-border: #5d7774;
-    --ok-bg: #12301f;
-    --ok-border: #2f6b44;
-    --ok-text: #9fd8ab;
-    --feld: #0f3234;
-    --knopf-hg: #0c2b2d;
-    --knopf-rand: #5d7774;
-    --pegel-hg: #0f3234;
-    --pegel-rand: #5d7774;
-    --pegel-spitze: #e9efed;
-    --schatten: rgb(0 0 0 / .45);
-    --link: #e8b98a;
-    --link-hover: #f3d3b0;
-    color-scheme: dark;
-  }
-  :root:not([data-farbschema="hell"]) ::selection { background: #e8b98a; color: #0f3b3d; }
-  :root:not([data-farbschema="hell"]) ::placeholder { color: #a8bcb8; opacity: 1; }
-  :root:not([data-farbschema="hell"]) :is(main, dialog) a { color: #e8b98a; }
-  :root:not([data-farbschema="hell"]) :is(main, dialog) a:hover { color: #f3d3b0; }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
@@ -648,8 +576,8 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
 <header class="dk-kopf" id="top">
       <div class="dk-kopf__innen">
         <a class="dk-marke" href="https://www.dusberger.com/">
-          <span class="dk-marke__zeichen"><svg class="dk-marke__logo" viewBox="0 0 100 100" width="30" height="30" aria-hidden="true" focusable="false"><rect x="14" y="14" width="72" height="72" rx="20" fill="none" stroke="#ffffff" stroke-width="8"/><circle cx="50" cy="43" r="11" fill="#e8b98a"/><path d="M44.5 50 L40 70 H60 L55.5 50 Z" fill="#e8b98a"/></svg></span>
-          <span class="dk-marke__name">Dusberger<span class="dk-marke__zusatz"> · Werkzeuge</span></span>
+          <span class="dk-marke__zeichen"><svg class="dk-marke__logo" viewBox="0 0 20 24" width="20" height="24" aria-hidden="true" focusable="false"><circle cx="10" cy="8" r="6" fill="#ffffff"/><path d="M6.5 11 L13.5 11 L15 22 L5 22 Z" fill="#ffffff"/></svg></span>
+          <span class="dk-marke__name">Dusberger<span class="dk-marke__zusatz"> · Tools</span></span>
         </a>
         <nav class="dk-kopf__nav" aria-label="Hauptnavigation">
           <button type="button" class="dk-pill dk-pill--werkzeuge dk-nur-mit-js" id="werkzeuge-knopf" aria-expanded="false" aria-controls="werkzeuge-menue">Werkzeuge<svg class="dk-icon dk-icon--winkel" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -658,11 +586,11 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
             <div class="dk-aufklapp__innen">
               <div class="dk-menue__kategorie" data-kategorie="dokumente">
             <p class="dk-menue__kategoriename">Dokumente &amp; PDF</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span><span class="dk-menue__kurz">PDF-Seiten als Bild kopieren oder speichern.</span></a></li><li class="dk-menue__bald" data-app="unterschrift"><span class="dk-menue__baldname">PDF unterschreiben</span> <span class="dk-menue__baldetikett">Bald</span></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span><span class="dk-menue__kurz">PDF-Seiten als Bild kopieren oder speichern.</span></a></li><li class="dk-menue__bald" data-app="unterschrift"><span class="dk-menue__baldname">PDF unterschreiben</span> <span class="dk-menue__baldetikett">In Arbeit</span></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="datenschutz">
             <p class="dk-menue__kategoriename">Datenschutz</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span><span class="dk-menue__kurz">Autor, GPS und andere versteckte Angaben aus Dateien entfernen.</span></a></li><li class="dk-menue__bald" data-app="anonym"><span class="dk-menue__baldname">Anonymitäts-Check</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span><span class="dk-menue__kurz">Autor, GPS und andere versteckte Angaben aus Dateien entfernen.</span></a></li><li class="dk-menue__bald" data-app="anonym"><span class="dk-menue__baldname">Anonymitäts-Check</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="ki">
             <p class="dk-menue__kategoriename">KI</p>
@@ -670,59 +598,49 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
           </div>
               <div class="dk-menue__kategorie" data-kategorie="video">
             <p class="dk-menue__kategoriename">Bildschirm &amp; Video</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://screenrecorder.dusberger.com" aria-current="page" data-menue-link><span class="dk-menue__name">Screen-Recorder → <span class="dk-menue__aktuell">geöffnet</span></span><span class="dk-menue__kurz">Bildschirmvideos aufnehmen und als MP4 speichern.</span></a></li><li class="dk-menue__bald" data-app="video"><span class="dk-menue__baldname">Video kürzen</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://screenrecorder.dusberger.com" aria-current="page" data-menue-link><span class="dk-menue__name">Screen-Recorder → <span class="dk-menue__aktuell">geöffnet</span></span><span class="dk-menue__kurz">Bildschirmvideos aufnehmen und als MP4 speichern.</span></a></li><li class="dk-menue__bald" data-app="video"><span class="dk-menue__baldname">Video kürzen</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="text">
             <p class="dk-menue__kategoriename">Text &amp; Daten</p>
-            <ul class="dk-menue__liste"><li class="dk-menue__bald" data-app="textvergleich"><span class="dk-menue__baldname">Textvergleich</span> <span class="dk-menue__baldetikett">Bald</span></li><li class="dk-menue__bald" data-app="csv"><span class="dk-menue__baldname">CSV reparieren</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li class="dk-menue__bald" data-app="textvergleich"><span class="dk-menue__baldname">Textvergleich</span> <span class="dk-menue__baldetikett">In Arbeit</span></li><li class="dk-menue__bald" data-app="csv"><span class="dk-menue__baldname">CSV reparieren</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="it">
             <p class="dk-menue__kategoriename">IT am Arbeitsplatz</p>
-            <ul class="dk-menue__liste"><li class="dk-menue__bald" data-app="printer-finder"><span class="dk-menue__baldname">Printer Finder</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li class="dk-menue__bald" data-app="printer-finder"><span class="dk-menue__baldname">Printer Finder</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
             </div>
           </div>
           <a class="dk-pill dk-nur-ohne-js" href="https://www.dusberger.com/#werkzeuge">Werkzeuge</a>
+          <a class="dk-pill" href="https://github.com/TDusberger/screen-recorder" rel="noopener">Quellcode</a>
           <a class="dk-pill" href="https://www.dusberger.com/#ueber">Über mich</a>
-          <a class="dk-pill" href="https://www.dusberger.com/#kontakt">Kontakt</a>
-        </nav>
-        <div class="dk-kopf__rechts">
+          <a class="dk-pill dk-pill--kontakt" href="https://www.dusberger.com/#kontakt">Kontakt</a>
           
-          <div class="dk-schalter dk-nur-mit-js" role="group" aria-label="Darstellung">
-            <button type="button" class="dk-schalter__knopf" data-farbschema-wahl="dunkel" aria-pressed="false" aria-label="Dunkel"><svg class="dk-icon dk-icon--schalter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-            <button type="button" class="dk-schalter__knopf" data-farbschema-wahl="hell" aria-pressed="false" aria-label="Hell"><svg class="dk-icon dk-icon--schalter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-          </div>
-        </div>
+        </nav>
         <button type="button" class="dk-menueknopf dk-nur-mit-js" id="menue-knopf" aria-expanded="false" aria-controls="vollmenue">Menü</button>
       </div>
     </header>
     <div class="dk-vollmenue" id="vollmenue" role="dialog" aria-modal="true" aria-label="Menü" hidden>
       <div class="dk-vollmenue__kopf">
-        <span class="dk-vollmenue__marke">Dusberger<span class="dk-marke__zusatz"> · Werkzeuge</span></span>
+        <span class="dk-vollmenue__marke">Dusberger<span class="dk-marke__zusatz"> · Tools</span></span>
         <button type="button" class="dk-vollmenue__zu" data-menue-zu>Schließen</button>
       </div>
-      <div class="dk-vollmenue__einstellungen">
-        
-        <div class="dk-schalter dk-nur-mit-js" role="group" aria-label="Darstellung">
-            <button type="button" class="dk-schalter__knopf" data-farbschema-wahl="dunkel" aria-pressed="false" aria-label="Dunkel"><svg class="dk-icon dk-icon--schalter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-            <button type="button" class="dk-schalter__knopf" data-farbschema-wahl="hell" aria-pressed="false" aria-label="Hell"><svg class="dk-icon dk-icon--schalter" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-          </div>
-      </div>
+      
       <nav class="dk-vollmenue__nav" aria-label="Menü">
         <ul class="dk-vollmenue__haupt">
           <li><a href="https://www.dusberger.com/" data-menue-link>Start</a></li>
           <li><a href="https://www.dusberger.com/#werkzeuge" data-menue-link>Werkzeuge</a></li>
+          <li><a href="https://github.com/TDusberger/screen-recorder" rel="noopener" data-menue-link>Quellcode</a></li>
           <li><a href="https://www.dusberger.com/#ueber" data-menue-link>Über mich</a></li>
           <li><a href="https://www.dusberger.com/#kontakt" data-menue-link>Kontakt</a></li>
         </ul>
         <div class="dk-vollmenue__kategorien">
           <div class="dk-menue__kategorie" data-kategorie="dokumente">
             <p class="dk-menue__kategoriename">Dokumente &amp; PDF</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span></a></li><li class="dk-menue__bald" data-app="unterschrift"><span class="dk-menue__baldname">PDF unterschreiben</span> <span class="dk-menue__baldetikett">Bald</span></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span></a></li><li class="dk-menue__bald" data-app="unterschrift"><span class="dk-menue__baldname">PDF unterschreiben</span> <span class="dk-menue__baldetikett">In Arbeit</span></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="datenschutz">
             <p class="dk-menue__kategoriename">Datenschutz</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span></a></li><li class="dk-menue__bald" data-app="anonym"><span class="dk-menue__baldname">Anonymitäts-Check</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span></a></li><li class="dk-menue__bald" data-app="anonym"><span class="dk-menue__baldname">Anonymitäts-Check</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="ki">
             <p class="dk-menue__kategoriename">KI</p>
@@ -730,15 +648,15 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
           </div>
           <div class="dk-menue__kategorie" data-kategorie="video">
             <p class="dk-menue__kategoriename">Bildschirm &amp; Video</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://screenrecorder.dusberger.com" aria-current="page" data-menue-link><span class="dk-menue__name">Screen-Recorder → <span class="dk-menue__aktuell">geöffnet</span></span></a></li><li class="dk-menue__bald" data-app="video"><span class="dk-menue__baldname">Video kürzen</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://screenrecorder.dusberger.com" aria-current="page" data-menue-link><span class="dk-menue__name">Screen-Recorder → <span class="dk-menue__aktuell">geöffnet</span></span></a></li><li class="dk-menue__bald" data-app="video"><span class="dk-menue__baldname">Video kürzen</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="text">
             <p class="dk-menue__kategoriename">Text &amp; Daten</p>
-            <ul class="dk-menue__liste"><li class="dk-menue__bald" data-app="textvergleich"><span class="dk-menue__baldname">Textvergleich</span> <span class="dk-menue__baldetikett">Bald</span></li><li class="dk-menue__bald" data-app="csv"><span class="dk-menue__baldname">CSV reparieren</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li class="dk-menue__bald" data-app="textvergleich"><span class="dk-menue__baldname">Textvergleich</span> <span class="dk-menue__baldetikett">In Arbeit</span></li><li class="dk-menue__bald" data-app="csv"><span class="dk-menue__baldname">CSV reparieren</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="it">
             <p class="dk-menue__kategoriename">IT am Arbeitsplatz</p>
-            <ul class="dk-menue__liste"><li class="dk-menue__bald" data-app="printer-finder"><span class="dk-menue__baldname">Printer Finder</span> <span class="dk-menue__baldetikett">Bald</span></li></ul>
+            <ul class="dk-menue__liste"><li class="dk-menue__bald" data-app="printer-finder"><span class="dk-menue__baldname">Printer Finder</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
         </div>
       </nav>
@@ -1095,6 +1013,100 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
+        <p><b>Outfit</b> (Schrift der Marke in der Kopfleiste, mitgeliefert unter /fonts/) – SIL Open Font License 1.1:</p>
+        <pre class="lizenztext">Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
         <p>Weitere Abhängigkeiten sind im ausgelieferten Code nicht enthalten.</p>
       </details>
 <!--KOPF:QUELLCODE:BEGIN-->
@@ -1118,7 +1130,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
   <div class="dlg-body">
     <h2 id="privacyTitle">Datenschutz</h2>
     <p>Die Aufnahme entsteht ausschließlich lokal in Ihrem Browser und wird nur auf Ihrem eigenen PC gespeichert. Bild, Ton und andere Inhalte werden nicht übertragen.</p>
-    <p>Einstellungen wie Mikrofon, Lautstärke, Qualität und die Wahl zwischen heller und dunkler Darstellung bleiben ebenfalls nur in Ihrem Browser (localStorage). Es gibt keine Cookies und keine Analyse- oder Tracking-Dienste.</p>
+    <p>Einstellungen wie Mikrofon, Lautstärke und Qualität bleiben ebenfalls nur in Ihrem Browser (localStorage). Es gibt keine Cookies und keine Analyse- oder Tracking-Dienste.</p>
     <p class="privacy-links">Weitere Angaben:
       <a href="https://www.dusberger.com/datenschutz/" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a>
       · <a href="https://www.dusberger.com/impressum/" target="_blank" rel="noopener noreferrer">Impressum</a></p>
@@ -2384,7 +2396,7 @@ window.__recorder = {
 init();
 })();
 </script>
-<!-- Verhalten der gemeinsamen Kopfleiste (Menüs, Hell/Dunkel): kopf-verhalten.ts, eingebettet -->
+<!-- Verhalten der gemeinsamen Kopfleiste (Menüs, mitlaufende Leiste): kopf-verhalten.ts, eingebettet -->
 <!--KOPF:VERHALTEN:BEGIN-->
 <script>
 (() => {
@@ -2392,49 +2404,18 @@ init();
 // Eingebettet aus src/gemeinsam/kopf/kopf-verhalten.ts (tools/kopf-einbetten.mjs) – nicht hier ändern.
 // Verhalten der gemeinsamen Kopfleiste im Browser. Das HTML steht fertig in der Seite (kopf.ts);
 // hier wird nur Verhalten ergänzt – kein innerHTML, keine Anfragen, keine Cookies.
-//  - Hell/Dunkel: Standard ist dunkel; der Schalter speichert die Wahl in localStorage („farbschema“)
 //  - „Werkzeuge ▾“: Aufklappmenü (Escape und Klick außerhalb schließen, Fokus zurück zum Auslöser)
 //  - „Menü“ (unter 1000 px): Vollbild-Menü als modaler Dialog mit Fokusfalle
 //  - Mitlaufende Kopfleiste: beim Herunterscrollen ausgeblendet, beim Hochscrollen sofort wieder da
+//    (schmale Leiste aus hellem Glas)
 //  - Knopf „Nach oben“ nach mehr als einer Fensterhöhe Scrollweg
+// Es gibt nur noch das helle Erscheinungsbild; ein früher gespeicherter Hell/Dunkel-Wert
+// („farbschema“ im localStorage) wird beim Start gelöscht.
 // Teil des Moduls gemeinsam/kopf (siehe LIESMICH.md). Nur löschbare TypeScript-Syntax (Typen),
 // damit die Datei auch ohne Übersetzer eingebettet werden kann.
 
-const SCHLUESSEL = "farbschema";
-/** Farbe der Browserleiste je Schema. */
-const THEMA_FARBE = { hell: "#dfe9e6", dunkel: "#030c0d" };
-
-function gespeichert() {
-  try {
-    const w = localStorage.getItem(SCHLUESSEL);
-    return w === "hell" || w === "dunkel" ? w : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Wirksames Schema: gespeicherte Wahl, sonst dunkel (unabhängig von der Systemeinstellung). */
-function wirksamesSchema() {
-  return gespeichert() ?? "dunkel";
-}
-
-function schalterAktualisieren() {
-  const schema = wirksamesSchema();
-  for (const k of document.querySelectorAll("[data-farbschema-wahl]")) {
-    k.setAttribute("aria-pressed", String(k.dataset.farbschemaWahl === schema));
-  }
-  for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = THEMA_FARBE[schema];
-}
-
-function schemaSetzen(schema) {
-  document.documentElement.setAttribute("data-farbschema", schema);
-  try {
-    localStorage.setItem(SCHLUESSEL, schema);
-  } catch {
-    /* nicht speicherbar: gilt nur für diesen Seitenaufruf */
-  }
-  schalterAktualisieren();
-}
+/** Schlüssel des früheren Hell/Dunkel-Schalters im localStorage (wird gelöscht). */
+const ALTER_SCHLUESSEL = "farbschema";
 
 let gestartet = false;
 
@@ -2444,11 +2425,12 @@ function kopfStarten() {
   gestartet = true;
   const html = document.documentElement;
   html.classList.add("js");
-
-  for (const k of document.querySelectorAll("[data-farbschema-wahl]")) {
-    k.addEventListener("click", () => schemaSetzen(k.dataset.farbschemaWahl === "hell" ? "hell" : "dunkel"));
+  html.removeAttribute("data-farbschema");
+  try {
+    localStorage.removeItem(ALTER_SCHLUESSEL);
+  } catch {
+    /* localStorage gesperrt: nichts zu löschen */
   }
-  schalterAktualisieren();
 
   // ---------- Aufklappmenü „Werkzeuge“ ----------
   const werkzeugeKnopf = document.getElementById("werkzeuge-knopf");

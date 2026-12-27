@@ -3,7 +3,6 @@
 // statische Datei mit Hash-CSP; src/ wird nicht hochgeladen (.vercelignore), deshalb steht alles
 // eingebettet zwischen festen Markierungen in index.html:
 //
-//   <!--KOPF:FARBSCHEMA:BEGIN--> … <!--KOPF:FARBSCHEMA:END-->   farbschema.js unverändert als erstes Skript im <head> (vor dem CSS)
 //   <!--KOPF:STIL:BEGIN--> … <!--KOPF:STIL:END-->               kopf.css als eigener <style>-Block vor dem Stil der Seite
 //   <!--KOPF:HTML:BEGIN--> … <!--KOPF:HTML:END-->               kopfHtml({ sprache: "de", aktuell: "screen-recorder" })
 //   <!--KOPF:VERHALTEN:BEGIN--> … <!--KOPF:VERHALTEN:END-->     kopf-verhalten.ts ohne Typen als IIFE mit Aufruf von kopfStarten()
@@ -54,12 +53,10 @@ export function verhaltenAlsSkript(quelltext) {
   return skript;
 }
 
-/** Die fünf Bausteine aus dem Modul. */
+/** Die vier Bausteine aus dem Modul (seit Auftrag 09 der Startseite kein farbschema.js mehr). */
 export async function bausteine() {
   const { kopfHtml, quellcodeLinkHtml } = await import(pathToFileURL(path.join(KOPF_ORDNER, 'kopf.ts')).href);
-  const farbschema = lesen('farbschema.js');
   return {
-    FARBSCHEMA: `<script>\n${sicher(farbschema, 'script', 'farbschema.js')}</script>`,
     STIL: `<style>\n${sicher(lesen('kopf.css'), 'style', 'kopf.css')}</style>`,
     HTML: lf(kopfHtml({ sprache: 'de', aktuell: APP_ID })),
     VERHALTEN: `<script>\n${sicher(verhaltenAlsSkript(lesen('kopf-verhalten.ts')), 'script', 'kopf-verhalten.ts')}</script>`,

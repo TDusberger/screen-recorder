@@ -18,10 +18,10 @@ export async function ausfuehren({ url, routen }) {
   const hoch = hochgeladeneDateien();
   g.pruefe('.vercelignore lädt genau index.html, KURZANLEITUNG.pdf, vercel.json und den Ordner fonts/ hoch',
     JSON.stringify([...hoch].sort()) === JSON.stringify(['KURZANLEITUNG.pdf', 'fonts/', 'index.html', 'vercel.json']), hoch.join(', '));
-  const SCHRIFTEN = ['inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2',
+  const SCHRIFTEN = ['inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2', 'outfit-latin-500-normal.woff2',
     'source-serif-4-latin-400-normal.woff2', 'source-serif-4-latin-600-normal.woff2'];
-  g.pruefe('fonts/ enthält genau die 5 Schriftdateien und die 2 OFL-Lizenztexte',
-    JSON.stringify(readdirSync(join(PROJEKT, 'fonts')).sort()) === JSON.stringify([...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Source-Serif-4.txt'].sort()));
+  g.pruefe('fonts/ enthält genau die 6 Schriftdateien (Outfit 500 für die Marke der Kopfleiste) und die 3 OFL-Lizenztexte',
+    JSON.stringify(readdirSync(join(PROJEKT, 'fonts')).sort()) === JSON.stringify([...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Outfit.txt', 'OFL-Source-Serif-4.txt'].sort()));
   g.pruefe('Jede Schriftdatei ist ein echtes WOFF2 (Signatur wOF2)',
     SCHRIFTEN.every((d) => readFileSync(join(PROJEKT, 'fonts', d)).subarray(0, 4).toString('latin1') === 'wOF2'));
   g.pruefe('BERICHT, tools/, tests/, test/, src/ (Kopie der gemeinsamen Kopfleiste, wird eingebettet), package.json werden nicht hochgeladen',
@@ -34,14 +34,14 @@ export async function ausfuehren({ url, routen }) {
   const dir = Object.fromEntries(csp.split(';').map((d) => d.trim()).filter(Boolean).map((d) => { const [n, ...w] = d.split(/\s+/); return [n, w]; }));
   g.pruefe('CSP passt exakt zu den Inline-Blöcken von index.html (Hashes aktuell)', csp === cspFuer(readFileSync(join(PROJEKT, 'index.html'), 'utf8')));
   g.pruefe("CSP: default-src 'none'", dir['default-src']?.join(' ') === "'none'");
-  g.pruefe("CSP: script-src nur sha256-Hashes (4 Blöcke: Farbschema im Kopf, Mediabunny, App, Kopfleisten-Verhalten)", dir['script-src']?.length === 4 && dir['script-src'].every((w) => /^'sha256-[A-Za-z0-9+/]{43}='$/.test(w)), dir['script-src']?.length + ' Einträge');
+  g.pruefe("CSP: script-src nur sha256-Hashes (3 Blöcke: Mediabunny, App, Kopfleisten-Verhalten; kein Farbschema-Skript mehr)", dir['script-src']?.length === 3 && dir['script-src'].every((w) => /^'sha256-[A-Za-z0-9+/]{43}='$/.test(w)), dir['script-src']?.length + ' Einträge');
   g.pruefe("CSP: style-src nur sha256-Hashes (3 Blöcke: Kopfleiste, App, Anleitung)", dir['style-src']?.length === 3 && dir['style-src'].every((w) => /^'sha256-[A-Za-z0-9+/]{43}='$/.test(w)));
   g.pruefe('CSP: img-src data: (Favicon), media-src blob: (Videovorschau) – sonst nichts erlaubt',
     dir['img-src']?.join(' ') === 'data:' && dir['media-src']?.join(' ') === 'blob:' &&
     Object.keys(dir).sort().join(',') === 'base-uri,default-src,font-src,form-action,frame-ancestors,img-src,media-src,script-src,style-src', Object.keys(dir).join(','));
   g.pruefe("CSP-Struktur unverändert, nur Hashes (je ein Hash mehr für Verhalten und Stil der gemeinsamen Kopfleiste); keine neuen Quellen",
     csp.replace(/'sha256-[A-Za-z0-9+/]{43}='/g, 'H') ===
-      "default-src 'none'; script-src H H H H; style-src H H H; img-src data:; font-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", csp.replace(/'sha256-[^']+'/g, 'H'));
+      "default-src 'none'; script-src H H H; style-src H H H; img-src data:; font-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'", csp.replace(/'sha256-[^']+'/g, 'H'));
   g.pruefe("CSP: base-uri 'none', form-action 'none', frame-ancestors 'none'",
     dir['base-uri']?.join() === "'none'" && dir['form-action']?.join() === "'none'" && dir['frame-ancestors']?.join() === "'none'");
   g.pruefe("CSP ohne 'unsafe-inline', 'unsafe-eval', http(s):, *; 'self' nur in font-src",
@@ -71,7 +71,7 @@ export async function ausfuehren({ url, routen }) {
   r = await fetch(url + '/KURZANLEITUNG.pdf');
   const pdf = Buffer.from(await r.arrayBuffer());
   g.pruefe('/KURZANLEITUNG.pdf: 200, echtes PDF, ohne Anmeldung', r.status === 200 && pdf.subarray(0, 5).toString() === '%PDF-' && !r.headers.has('www-authenticate'));
-  for (const d of [...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Source-Serif-4.txt']) {
+  for (const d of [...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Outfit.txt', 'OFL-Source-Serif-4.txt']) {
     r = await fetch(url + '/fonts/' + d);
     const inhalt = Buffer.from(await r.arrayBuffer());
     g.pruefe(`/fonts/${d}: 200, byte-gleich, mit CSP und Cache-Header`,
