@@ -18,10 +18,10 @@ export async function ausfuehren({ url, routen }) {
   const hoch = hochgeladeneDateien();
   g.pruefe('.vercelignore lädt genau index.html, KURZANLEITUNG.pdf, vercel.json und den Ordner fonts/ hoch',
     JSON.stringify([...hoch].sort()) === JSON.stringify(['KURZANLEITUNG.pdf', 'fonts/', 'index.html', 'vercel.json']), hoch.join(', '));
-  const SCHRIFTEN = ['inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2', 'outfit-latin-500-normal.woff2',
-    'source-serif-4-latin-400-normal.woff2', 'source-serif-4-latin-600-normal.woff2'];
-  g.pruefe('fonts/ enthält genau die 6 Schriftdateien (Outfit 500 für die Marke der Kopfleiste) und die 3 OFL-Lizenztexte',
-    JSON.stringify(readdirSync(join(PROJEKT, 'fonts')).sort()) === JSON.stringify([...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Outfit.txt', 'OFL-Source-Serif-4.txt'].sort()));
+  const SCHRIFTEN = ['inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2',
+    'outfit-latin-300-normal.woff2', 'outfit-latin-500-normal.woff2'];
+  g.pruefe('fonts/ enthält genau die 5 Schriftdateien (Inter 400/500/600, Outfit 300/500) und die 2 OFL-Lizenztexte; kein Source Serif 4',
+    JSON.stringify(readdirSync(join(PROJEKT, 'fonts')).sort()) === JSON.stringify([...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Outfit.txt'].sort()));
   g.pruefe('Jede Schriftdatei ist ein echtes WOFF2 (Signatur wOF2)',
     SCHRIFTEN.every((d) => readFileSync(join(PROJEKT, 'fonts', d)).subarray(0, 4).toString('latin1') === 'wOF2'));
   g.pruefe('BERICHT, tools/, tests/, test/, src/ (Kopie der gemeinsamen Kopfleiste, wird eingebettet), package.json werden nicht hochgeladen',
@@ -71,7 +71,7 @@ export async function ausfuehren({ url, routen }) {
   r = await fetch(url + '/KURZANLEITUNG.pdf');
   const pdf = Buffer.from(await r.arrayBuffer());
   g.pruefe('/KURZANLEITUNG.pdf: 200, echtes PDF, ohne Anmeldung', r.status === 200 && pdf.subarray(0, 5).toString() === '%PDF-' && !r.headers.has('www-authenticate'));
-  for (const d of [...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Outfit.txt', 'OFL-Source-Serif-4.txt']) {
+  for (const d of [...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Outfit.txt']) {
     r = await fetch(url + '/fonts/' + d);
     const inhalt = Buffer.from(await r.arrayBuffer());
     g.pruefe(`/fonts/${d}: 200, byte-gleich, mit CSP und Cache-Header`,

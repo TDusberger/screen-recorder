@@ -82,8 +82,8 @@ export async function ausfuehren({ url, browser }) {
     g.pruefe('Titel „Bildschirmaufnahme“', (await page.title()) === 'Bildschirmaufnahme');
     g.pruefe('App-Skript und Mediabunny laufen (von der CSP per Hash zugelassen)',
       await page.evaluate(() => typeof window.__recorder === 'object' && typeof window.MP4Remux?.remuxMp4 === 'function'));
-    g.pruefe('Stile wirken (CSP-Hash für <style>): Hintergrund (hell #F4F6F5) und Schrift gesetzt',
-      await page.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(244, 246, 245)' && /Segoe UI/.test(getComputedStyle(document.body).fontFamily)));
+    g.pruefe('Stile wirken (CSP-Hash für <style>): Hintergrund (hell #F2F3F2) und Schrift gesetzt',
+      await page.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(242, 243, 242)' && /Segoe UI/.test(getComputedStyle(document.body).fontFamily)));
     g.pruefe('Format MP4 erkannt (MediaRecorder unter den Headern verfügbar)', /MP4/.test(await page.textContent('#formatInfo')));
     g.pruefe('Kein <meta name="robots"> mehr (Seite darf indexiert werden)',
       (await page.$('meta[name=robots]')) === null);
@@ -136,7 +136,7 @@ export async function ausfuehren({ url, browser }) {
     await page.click('#privacyClose');
     g.pruefe('Datenschutz-Hinweis schließt', !(await page.evaluate(() => document.getElementById('dlgPrivacy').open)));
 
-    g.abschnitt('Rahmen wie www.dusberger.com: gemeinsame Kopfleiste, Seitenkopf, Fußzeile, Schriften, Farben (Petrol & Kupfer der App, helle Kopfleiste)');
+    g.abschnitt('Rahmen wie www.dusberger.com: gemeinsame Kopfleiste, Seitenkopf, Fußzeile, Schriften, Farben (Schieferblau wie die Startseite)');
     const marke = await page.$eval('header.dk-kopf .dk-marke', (a) => ({ href: a.getAttribute('href'), logo: !!a.querySelector('.dk-marke__zeichen svg') && a.querySelector('.dk-marke__zeichen').textContent.trim() === '', name: a.querySelector('.dk-marke__name').textContent }));
     g.pruefe('Kopfleiste: Logo „Schlüsselloch“ und „Dusberger · Tools“ mit Link auf https://www.dusberger.com/',
       marke.href === 'https://www.dusberger.com/' && marke.logo && marke.name === 'Dusberger · Tools', JSON.stringify(marke));
@@ -152,24 +152,24 @@ export async function ausfuehren({ url, browser }) {
       await page.isVisible('#lizenzen .lizenztext') && /Mediabunny/.test(liz) && /1\.65\.2/.test(liz) && /Mozilla Public License/.test(liz) && /github\.com\/Vanilagy\/mediabunny/.test(liz), liz.slice(0, 120));
     const ofl = (datei) => readFileSync(join(PROJEKT, 'fonts', datei), 'utf8').replace(/\s+/g, ' ').trim();
     const lizNorm = liz.replace(/\s+/g, ' ');
-    g.pruefe('Lizenzen: Inter, Source Serif 4 und Outfit mit vollem OFL-Text (wörtlich wie fonts/OFL-*.txt), kein Hinweis „Schriftdateien werden nicht mitgeliefert“',
-      /Inter/.test(liz) && /Source Serif 4/.test(liz) && /Outfit/.test(liz) && lizNorm.includes(ofl('OFL-Inter.txt')) && lizNorm.includes(ofl('OFL-Source-Serif-4.txt')) && lizNorm.includes(ofl('OFL-Outfit.txt')) &&
-        (liz.match(/SIL OPEN FONT LICENSE Version 1\.1/g) ?? []).length === 3 && !/nicht mitgeliefert/.test(liz));
+    g.pruefe('Lizenzen: Inter und Outfit mit vollem OFL-Text (wörtlich wie fonts/OFL-*.txt), kein Source Serif 4 mehr, kein Hinweis „Schriftdateien werden nicht mitgeliefert“',
+      /Inter/.test(liz) && !/Source Serif/.test(liz) && /Outfit/.test(liz) && lizNorm.includes(ofl('OFL-Inter.txt')) && lizNorm.includes(ofl('OFL-Outfit.txt')) &&
+        (liz.match(/SIL OPEN FONT LICENSE Version 1\.1/g) ?? []).length === 2 && !/nicht mitgeliefert/.test(liz));
     await page.click('#lizenzen > summary');
     const schrift = await page.evaluate(async () => {
       await document.fonts.ready;
       const fam = (s) => getComputedStyle(document.querySelector(s)).fontFamily;
-      return { titel: fam('main h1'), karte: fam('.card h2'), marke: fam('.dk-marke__name'), text: fam('body'), knopf: fam('#btnStart, button.primary'), gewicht: getComputedStyle(document.querySelector('main h1')).fontWeight,
+      return { titel: fam('main h1'), karte: fam('.card h2'), karteGewicht: getComputedStyle(document.querySelector('.card h2')).fontWeight, marke: fam('.dk-marke__name'), text: fam('body'), knopf: fam('#btnStart, button.primary'), gewicht: getComputedStyle(document.querySelector('main h1')).fontWeight,
         anleitung: fam('#dlgGuide .guide h1'),
         geladen: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '') + ' ' + f.weight),
         dateien: performance.getEntriesByType('resource').map((e) => e.name).filter((n) => /\.woff2$/.test(n)),
-        nutzbar: document.fonts.check('600 20px "Source Serif 4"') && document.fonts.check('400 17px Inter') && document.fonts.check('500 22px Outfit') };
+        nutzbar: document.fonts.check('300 40px Outfit') && document.fonts.check('400 17px Inter') && document.fonts.check('500 22px Outfit') };
     });
-    g.pruefe('Schriften: Überschriften der App „Source Serif 4“ (600), Marke der Kopfleiste „Outfit“ wie www.dusberger.com, Text und Knöpfe „Inter“; Kurzanleitung in der Textschrift',
-      [schrift.titel, schrift.karte].every((f) => f.startsWith('"Source Serif 4"')) && schrift.marke.startsWith('Outfit') && schrift.gewicht === '600' && schrift.text.startsWith('Inter') && schrift.knopf.startsWith('Inter') &&
+    g.pruefe('Schriften wie www.dusberger.com: Seitentitel „Outfit“ 300, Kartenüberschriften „Outfit“ 500, Marke „Outfit“, Text und Knöpfe „Inter“; Kurzanleitung in der Textschrift',
+      [schrift.titel, schrift.karte, schrift.marke].every((f) => f.startsWith('Outfit')) && schrift.gewicht === '300' && schrift.karteGewicht === '500' && schrift.text.startsWith('Inter') && schrift.knopf.startsWith('Inter') &&
         schrift.anleitung.startsWith('Inter'), JSON.stringify({ ...schrift, geladen: undefined, dateien: undefined }));
-    g.pruefe('Schriftdateien tatsächlich geladen: Source Serif 4 (600), Inter (400) und Outfit (500) – von dieser Seite (/fonts/), nicht von fremden Servern',
-      schrift.nutzbar && schrift.geladen.includes('Source Serif 4 600') && schrift.geladen.includes('Inter 400') && schrift.geladen.includes('Outfit 500') &&
+    g.pruefe('Schriftdateien tatsächlich geladen: Outfit (300 und 500) und Inter (400) – von dieser Seite (/fonts/), nicht von fremden Servern; kein Source Serif 4',
+      schrift.nutzbar && schrift.geladen.includes('Outfit 300') && !schrift.geladen.some((f) => /Source Serif/.test(f)) && schrift.geladen.includes('Inter 400') && schrift.geladen.includes('Outfit 500') &&
         schrift.dateien.length >= 3 && schrift.dateien.every((n) => n.startsWith(url + '/fonts/')), JSON.stringify({ geladen: schrift.geladen, dateien: schrift.dateien.map((n) => n.replace(url, '')) }));
     // Ruhezustand der Kopfleiste: ganz oben (nach dem Scrollen durch die Lizenzen erscheint sonst die mitlaufende Glasleiste)
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -180,16 +180,16 @@ export async function ausfuehren({ url, browser }) {
         start: cs('button.primary').backgroundColor, startText: cs('button.primary').color, rec: getComputedStyle(document.documentElement).getPropertyValue('--rec').trim(),
         schema: getComputedStyle(document.documentElement).colorScheme, themenfarbe: document.querySelector('meta[name=theme-color]')?.content };
     });
-    g.pruefe('Farben (nur hell): Kopfleiste ohne eigene Fläche, Fußzeile Petrol; Startknopf Petrol mit weißer Schrift; Fußtext weiß bzw. #C3D5D3; Aufnahme-Rot bleibt; color-scheme „light“, theme-color #F2F3F2',
-      farbe.kopf === 'rgba(0, 0, 0, 0)' && farbe.fuss === 'rgb(15, 59, 61)' && farbe.start === 'rgb(15, 59, 61)' && farbe.startText === 'rgb(255, 255, 255)' &&
-        farbe.fussText === 'rgb(255, 255, 255)' && farbe.fussLink === 'rgb(195, 213, 211)' && farbe.rec === '#c62828' && farbe.schema === 'light' && farbe.themenfarbe === '#f2f3f2', JSON.stringify(farbe));
+    g.pruefe('Farben (nur hell): Kopfleiste ohne eigene Fläche, Fußzeile Schieferblau; Startknopf Schieferblau mit weißer Schrift; Fußtext weiß bzw. #D5DEEA; Aufnahme-Rot bleibt; color-scheme „light“, theme-color #F2F3F2',
+      farbe.kopf === 'rgba(0, 0, 0, 0)' && farbe.fuss === 'rgb(31, 58, 95)' && farbe.start === 'rgb(31, 58, 95)' && farbe.startText === 'rgb(255, 255, 255)' &&
+        farbe.fussText === 'rgb(255, 255, 255)' && farbe.fussLink === 'rgb(213, 222, 234)' && farbe.rec === '#c62828' && farbe.schema === 'light' && farbe.themenfarbe === '#f2f3f2', JSON.stringify(farbe));
     await page.locator('#lizenzen > summary').focus();
     await page.keyboard.press('Tab');
     const fq = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return { text: a.textContent.trim(), stil: s.outlineStyle, farbe: s.outlineColor, breite: parseFloat(s.outlineWidth) }; });
-    g.pruefe('Fußzeile: nach „Lizenzen“ folgt per Tab „Quellcode (MIT)“ mit sichtbarem Fokusrahmen (≥ 2 px, helles Kupfer)', fq.text === 'Quellcode (MIT)' && fq.stil === 'solid' && fq.breite >= 2 && fq.farbe === 'rgb(232, 185, 138)', JSON.stringify(fq));
+    g.pruefe('Fußzeile: nach „Lizenzen“ folgt per Tab „Quellcode (MIT)“ mit sichtbarem Fokusrahmen (≥ 2 px, weiß)', fq.text === 'Quellcode (MIT)' && fq.stil === 'solid' && fq.breite >= 2 && fq.farbe === 'rgb(255, 255, 255)', JSON.stringify(fq));
     await page.keyboard.press('Tab');
     const fokus = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return { text: a.textContent.trim(), stil: s.outlineStyle, farbe: s.outlineColor, breite: parseFloat(s.outlineWidth) }; });
-    g.pruefe('Fokusrahmen (Tastatur) auf Petrol in hellem Kupfer (#E8B98A), mindestens 2 px', fokus.text === 'Datenschutz-Hinweis' && fokus.stil === 'solid' && fokus.farbe === 'rgb(232, 185, 138)' && fokus.breite >= 2, JSON.stringify(fokus));
+    g.pruefe('Fokusrahmen (Tastatur) auf Schieferblau in Weiß, mindestens 2 px', fokus.text === 'Datenschutz-Hinweis' && fokus.stil === 'solid' && fokus.farbe === 'rgb(255, 255, 255)' && fokus.breite >= 2, JSON.stringify(fokus));
 
     g.pruefe('Ergebnisansicht: Hinweis „Prüfen Sie die Aufnahme, bevor Sie sie weitergeben.“ (wie metadaten im Ergebnisbereich)',
       (await page.textContent('#viewResult #pruefHinweis')) === 'Prüfen Sie die Aufnahme, bevor Sie sie weitergeben.');
@@ -229,14 +229,14 @@ export async function ausfuehren({ url, browser }) {
     g.pruefe('Keine HTTP-Fehler (auch kein /favicon.ico)', befund.httpFehler.length === 0, befund.httpFehler.join(' | '));
     const weitere = befund.anfragen.filter((a) => a !== url + '/');
     g.pruefe('Anfragen an den Server: die Seite selbst plus nur Schriftdateien unter /fonts/ (sonst alles in einer Datei)',
-      befund.anfragen.filter((a) => a === url + '/').length === 1 && weitere.every((a) => /^\/fonts\/[a-z0-9-]+\.woff2$/.test(a.slice(url.length))) && weitere.length <= 6,
+      befund.anfragen.filter((a) => a === url + '/').length === 1 && weitere.every((a) => /^\/fonts\/[a-z0-9-]+\.woff2$/.test(a.slice(url.length))) && weitere.length <= 5,
       befund.anfragen.map((a) => a.slice(url.length)).join(' | '));
   } finally {
     await ctx.close();
   }
 
   g.abschnitt('Nur noch helles Erscheinungsbild – unabhängig vom System, vollständig und kontrastsicher');
-  const HELL_HG = 'rgb(244, 246, 245)';
+  const HELL_HG = 'rgb(242, 243, 242)';
   {
     const zustaendePruefen = async (system) => {
       const { ctx: c, befund: b } = await ueberwachterKontext(browser, url, { colorScheme: system, viewport: { width: 1280, height: 900 } });
@@ -307,10 +307,10 @@ export async function ausfuehren({ url, browser }) {
       return erg;
     };
     const sysHell = await zustaendePruefen('light'), sysDunkel = await zustaendePruefen('dark');
-    const HELL_WERTE = { seite: HELL_HG, karte: 'rgb(255, 255, 255)', text: 'rgb(27, 36, 35)', leise: 'rgb(85, 98, 95)',
-      kopf: 'rgba(0, 0, 0, 0)', fuss: 'rgb(15, 59, 61)', start: 'rgb(15, 59, 61)', startText: 'rgb(255, 255, 255)', zweitRand: 'rgb(213, 222, 219)',
+    const HELL_WERTE = { seite: HELL_HG, karte: 'rgb(255, 255, 255)', text: 'rgb(31, 58, 95)', leise: 'rgb(93, 101, 116)',
+      kopf: 'rgba(0, 0, 0, 0)', fuss: 'rgb(31, 58, 95)', start: 'rgb(31, 58, 95)', startText: 'rgb(255, 255, 255)', zweitRand: 'rgb(213, 222, 234)',
       feld: 'rgb(255, 255, 255)', rec: 'rgb(198, 40, 40)', recText: 'rgb(255, 255, 255)', schema: 'light', themenfarbe: '#f2f3f2' };
-    g.pruefe('Hell bei hellem UND dunklem System: Seite #F4F6F5, Karten weiß, Text #1B2423/#55625F, Kopfleiste ohne eigene Fläche, Fußleiste Petrol, Startknopf Petrol mit weißer Schrift, Felder weiß, Stopp-Rot, color-scheme „light“, theme-color #F2F3F2',
+    g.pruefe('Hell bei hellem UND dunklem System: Seite #F2F3F2, Karten weiß, Titel Schieferblau, Nebentext #5D6574, Kopfleiste ohne eigene Fläche, Fußleiste und Startknopf Schieferblau mit weißer Schrift, Felder weiß, Stopp-Rot, color-scheme „light“, theme-color #F2F3F2',
       JSON.stringify(sysHell.werte) === JSON.stringify(HELL_WERTE) && JSON.stringify(sysDunkel.werte) === JSON.stringify(HELL_WERTE), JSON.stringify([sysHell.werte, sysDunkel.werte]));
     g.pruefe('System ohne Einfluss: helles und dunkles System ergeben genau dieselben Farben (alle Elemente)',
       sysHell.farben.length > 100 && JSON.stringify(sysHell.farben) === JSON.stringify(sysDunkel.farben));
@@ -365,8 +365,8 @@ export async function ausfuehren({ url, browser }) {
       marke.href === 'https://www.dusberger.com/' && marke.text === '' && marke.svg === '0 0 20 24 true false 2' && !marke.stil &&
         marke.hg === 'rgb(31, 58, 95)' && marke.w >= 36 && marke.h >= 36 && marke.name === 'Dusberger · Tools', JSON.stringify(marke));
     const icon = decodeURIComponent((await pg.getAttribute('link[rel=icon]', 'href')).replace(/^data:image\/svg\+xml,/, ''));
-    g.pruefe('Favicon: Schlüsselloch als data:-SVG (wie favicon.svg von www.dusberger.com)',
-      icon.includes("d='M44.5 50 L40 70 H60 L55.5 50 Z'") && icon.includes("fill='#0f3b3d'") && !/e3241b/.test(icon), icon.slice(0, 80));
+    g.pruefe('Favicon: weißes Schlüsselloch auf Schieferblau als data:-SVG (wie favicon.svg von www.dusberger.com), kein Petrol/Kupfer',
+      icon.includes("d='M6.5 11 L13.5 11 L15 22 L5 22 Z'") && icon.includes("fill='#1f3a5f'") && !/#0f3b3d|#e8b98a/i.test(icon) && !/e3241b/.test(icon), icon.slice(0, 80));
     await c.close();
   }
 

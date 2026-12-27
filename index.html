@@ -6,11 +6,11 @@
 <title>Bildschirmaufnahme</title>
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f2f3f2">
-<link rel="preload" href="/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Favicon „Schlüsselloch“ wie www.dusberger.com (favicon.svg), als data:-SVG eingebettet (CSP img-src data:) -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect width='32' height='32' rx='7' fill='%230f3b3d'/%3E%3Cg transform='translate(4 4) scale(0.24)'%3E%3Crect x='14' y='14' width='72' height='72' rx='20' fill='none' stroke='%23ffffff' stroke-width='8'/%3E%3Ccircle cx='50' cy='43' r='11' fill='%23e8b98a'/%3E%3Cpath d='M44.5 50 L40 70 H60 L55.5 50 Z' fill='%23e8b98a'/%3E%3C/g%3E%3C/svg%3E">
+<!-- Favicon „Schlüsselloch“ wie www.dusberger.com (favicon.svg: weiß auf Schieferblau), als data:-SVG eingebettet (CSP img-src data:) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cg transform='translate(8.727 7.273) scale(0.727)'%3E%3Ccircle cx='10' cy='8' r='6' fill='%23ffffff'/%3E%3Cpath d='M6.5 11 L13.5 11 L15 22 L5 22 Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E">
 <!-- Gemeinsame Kopfleiste (src/gemeinsam/kopf): Bausteine zwischen den KOPF-Markierungen setzt
      „npm run kopf-einbetten“ ein (tools/kopf-einbetten.mjs) – nicht von Hand ändern. -->
 <!--KOPF:STIL:BEGIN-->
@@ -322,55 +322,53 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
 </style>
 <!--KOPF:STIL:END-->
 <style>
-  /* Eigene Farben (Petrol & Kupfer), nur helles Erscheinungsbild: Der Dunkelmodus ist mit der hellen
-     gemeinsamen Kopfleiste entfallen (Auftrag 09 der Startseite: kein data-farbschema, kein farbschema.js).
+  /* Farben und Schriften wie www.dusberger.com (Auftrag 10, Referenz dusberger-com/src/style.css):
+     Schieferblau #1F3A5F, Text #151A23/#394150, Nebentext #5D6574, Flächen #E8EDF3/#D5DEEA, Grund #F2F3F2;
+     Überschriften in Outfit (300/500), Text in Inter. Nur helles Erscheinungsbild (seit Auftrag 09).
      Statusfarben bedeutungsgleich: Aufnahme-Rot, Pegel grün/gelb/rot, Meldungen grün/gelb/rot. */
   /* Schriften wie www.dusberger.com, selbst gehostet unter /fonts/ (CSP: font-src 'self') */
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/inter-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/inter-latin-500-normal.woff2") format("woff2"); }
   @font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/inter-latin-600-normal.woff2") format("woff2"); }
-  @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2"); }
-  @font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2"); }
-  /* Outfit 500: Marke der gemeinsamen Kopfleiste */
+  /* Outfit: Überschriften (300/500) und Marke der gemeinsamen Kopfleiste (500) */
+  @font-face { font-family: "Outfit"; font-style: normal; font-weight: 300; font-display: swap; src: url("/fonts/outfit-latin-300-normal.woff2") format("woff2"); }
   @font-face { font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/outfit-latin-500-normal.woff2") format("woff2"); }
   :root {
-    --petrol: #0f3b3d;
-    --petrol-hover: #164c4e;
-    --petrol-text: #c3d5d3;
-    --kupfer: #9a5414;
-    --kupfer-hell: #e8b98a;
-    --hg-hover: #e9efed;
-    --fokus: #9a5414;
-    --bg: #f4f6f5;
+    --blau: #1f3a5f;
+    --blau-hover: #2a4b77;
+    --auf-blau: #d5deea; /* Text und Links auf Blau (8,5:1) */
+    --hg-hover: #e8edf3;
+    --fokus: #1f3a5f;
+    --bg: #f2f3f2;
     --card: #ffffff;
-    --text: #1b2423;
-    --muted: #55625f;
-    --border: #d5dedb;
-    --accent: #0f3b3d;
-    --accent-hover: #164c4e;
+    --text: #151a23;
+    --muted: #5d6574;
+    --border: #d5deea;
+    --accent: #1f3a5f;
+    --accent-hover: #2a4b77;
     --rec: #c62828;
     --ok: #2e7d32;
     --warn-bg: #fff4d6;
     --warn-border: #e0b33a;
     --err-bg: #fde7e7;
     --err-border: #d04646;
-    --info-bg: #e3ecea;
-    --info-border: #8fa9a4;
+    --info-bg: #e8edf3;
+    --info-border: #9aa8bb;
     --ok-bg: #e7f5e8;
     --ok-border: #79b77d;
     --accent-text: #ffffff;
     --feld: #ffffff;
     --knopf-hg: #ffffff;
-    --knopf-rand: #d5dedb;
-    --pegel-hg: #e3e9e7;
-    --pegel-rand: #c5d0cd;
+    --knopf-rand: #d5deea;
+    --pegel-hg: #e8edf3;
+    --pegel-rand: #c3cedc;
     --pegel-spitze: #333333;
-    --schatten: rgba(0, 0, 0, .3);
+    --schatten: rgba(31, 58, 95, .3);
     /* Rahmenbreite: bis 1387 px Fensterbreite wie bisher 860 px, darüber mitwachsend (höchstens 1600 px) */
     --breite: clamp(860px, 62vw, 1600px);
     /* Schriften wie www.dusberger.com (Dateien unter /fonts/, siehe @font-face oben) */
     --schrift: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --schrift-titel: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --schrift-titel: "Outfit", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     /* Gemeinsame Kopfleiste: gleiche Breite und Ränder wie Inhalt und Fußzeile */
     --dk-breite: var(--breite);
     --dk-rand: 16px;
@@ -393,8 +391,10 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
   main:focus { outline: none; }
   h1 { font-size: 1.6rem; margin: 0 0 4px; }
   h2 { font-size: 1.2rem; margin: 0 0 14px; }
-  /* Überschriften in Source Serif 4 (600) wie die Startseite; die eingebettete Kurzanleitung bleibt wie gedruckt */
-  h1, h2 { font-family: var(--schrift-titel); font-weight: 600; }
+  /* Überschriften in Outfit wie die Startseite (Seitentitel 300, sonst 500), in Schieferblau; die
+     eingebettete Kurzanleitung bleibt wie gedruckt in der Textschrift */
+  h1, h2 { font-family: var(--schrift-titel); font-weight: 500; color: var(--blau); }
+  .top h1 { font-weight: 300; }
   .guide h1, .guide h2, .guide h3 { font-family: inherit; font-weight: 700; }
   .top h1 { flex: 1 1 480px; min-width: 0; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 8px; }
   /* Breite Bildschirme: Überschrift wächst leicht mit (40 px bei 1920 px bis 52 px bei 3840 px) */
@@ -410,7 +410,7 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
   .sub { color: var(--muted); margin: 0 0 24px; max-width: 46rem; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); }
 
   /* Sprung-Link (die Kopfleiste selbst kommt aus src/gemeinsam/kopf, siehe KOPF:STIL) */
-  .springen { position: absolute; left: 8px; top: -60px; z-index: 60; padding: 12px 16px; background: var(--card); color: var(--link, var(--petrol)); border-radius: 8px; }
+  .springen { position: absolute; left: 8px; top: -60px; z-index: 60; padding: 12px 16px; background: var(--card); color: var(--link, var(--blau)); border-radius: 8px; }
   .springen:focus { top: 8px; }
   .fuss__innen { width: 100%; max-width: var(--breite); margin: 0 auto; padding: 14px 16px; }
   .card {
@@ -510,7 +510,7 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
 
   /* Countdown */
   #countdown {
-    position: fixed; inset: 0; background: rgba(8, 32, 33, .85);
+    position: fixed; inset: 0; background: rgba(15, 29, 48, .85);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     color: #fff; z-index: 50; gap: 20px;
   }
@@ -521,7 +521,7 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
     border: none; border-radius: 12px; padding: 0; max-width: 620px; width: calc(100% - 32px);
     box-shadow: 0 12px 40px var(--schatten); color: var(--text); background: var(--card);
   }
-  dialog::backdrop { background: rgba(8, 32, 33, .55); }
+  dialog::backdrop { background: rgba(15, 29, 48, .55); }
   .dlg-body { padding: 22px 24px 8px; }
   .dlg-body h2 { margin-bottom: 10px; }
   .dlg-actions { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; padding: 14px 24px 20px; }
@@ -530,24 +530,24 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
   .progress { height: 14px; background: var(--pegel-hg); border: 1px solid var(--pegel-rand); border-radius: 7px; overflow: hidden; margin-top: 8px; }
   .progress > div { height: 100%; width: 0; background: var(--accent); transition: width 120ms linear; }
 
-  /* Fußzeile: Petrol-Band über die volle Breite wie metadaten.dusberger.com */
-  footer.fuss { background: var(--petrol); color: #fff; font-size: 15px; --fokus: var(--kupfer-hell); }
+  /* Fußzeile: schieferblaues Band über die volle Breite wie www.dusberger.com */
+  footer.fuss { background: var(--blau); color: #fff; font-size: 15px; --fokus: #ffffff; }
   .fuss__innen { display: flex; align-items: flex-start; justify-content: space-between; gap: 0 24px; }
   .fuss__links { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
   .fuss__text { margin: 0; min-height: 44px; display: flex; align-items: center; gap: 10px; }
-  .fuss__text svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--kupfer-hell); }
+  .fuss__text svg { flex: none; width: 1.25rem; height: 1.25rem; color: var(--auf-blau); }
   .fuss__rechts { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
   .fuss__copy { margin: 0; display: inline-flex; align-items: center; min-height: 44px; }
   .fuss__nav { flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-right: -12px; }
-  .fuss__nav a, .fuss__nav .linkbtn, .lizenzen summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--petrol-text); text-decoration: underline; text-underline-offset: 0.18em; }
+  .fuss__nav a, .fuss__nav .linkbtn, .lizenzen summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--auf-blau); text-decoration: underline; text-underline-offset: 0.18em; }
   .fuss__nav a, .fuss__nav .linkbtn { padding: 0 12px; font-weight: 400; }
-  .fuss__nav a:hover, .fuss__nav .linkbtn:hover:not(:disabled), .lizenzen summary:hover { color: var(--kupfer-hell); background: none; }
+  .fuss__nav a:hover, .fuss__nav .linkbtn:hover:not(:disabled), .lizenzen summary:hover { color: #ffffff; background: none; }
   .lizenzen summary { cursor: pointer; width: max-content; }
   /* „Lizenzen“ und „Quellcode (MIT)“ nebeneinander; geöffnete Lizenzen nehmen die ganze Breite */
   .fuss__offen { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 20px; }
   .lizenzen[open] { flex-basis: 100%; }
-  .fuss__quellcode { display: inline-flex; align-items: center; min-height: 44px; color: var(--petrol-text); text-decoration: underline; text-underline-offset: 0.18em; }
-  .fuss__quellcode:hover { color: var(--kupfer-hell); }
+  .fuss__quellcode { display: inline-flex; align-items: center; min-height: 44px; color: var(--auf-blau); text-decoration: underline; text-underline-offset: 0.18em; }
+  .fuss__quellcode:hover { color: #ffffff; }
   .lizenzen p { margin: 4px 0 8px; max-width: 70ch; }
   .lizenztext { margin: 0 0 12px; max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: .8rem; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
   @media (max-width: 640px) {
@@ -919,101 +919,7 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
-        <p><b>Source Serif 4</b> (Schrift, mitgeliefert unter /fonts/) – SIL Open Font License 1.1:</p>
-        <pre class="lizenztext">Copyright 2014 - 2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION &amp; CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.</pre>
-        <p><b>Outfit</b> (Schrift der Marke in der Kopfleiste, mitgeliefert unter /fonts/) – SIL Open Font License 1.1:</p>
+        <p><b>Outfit</b> (Schrift der Überschriften und der Marke in der Kopfleiste, mitgeliefert unter /fonts/) – SIL Open Font License 1.1:</p>
         <pre class="lizenztext">Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

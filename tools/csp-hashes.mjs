@@ -38,7 +38,7 @@ export function cspFuer(html) {
     `script-src ${scripts.map(sha).join(' ')}`,
     `style-src ${styles.map(sha).join(' ')}`,
     'img-src data:',          // Favicon als data:-SVG
-    "font-src 'self'",        // Schriften unter /fonts/ (Inter, Source Serif 4)
+    "font-src 'self'",        // Schriften unter /fonts/ (Inter, Outfit)
     'media-src blob:',        // Videovorschau der fertigen Aufnahme (URL.createObjectURL)
     "base-uri 'none'",
     "form-action 'none'",

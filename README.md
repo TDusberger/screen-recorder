@@ -21,4 +21,4 @@ Copyright 2026 Thorsten Dusberger.
     zwischen `<!--MP4REMUX:BEGIN-->` und `<!--MP4REMUX:END-->` in `index.html` steht unter der MPL 2.0,
     nicht unter der MIT-Lizenz; der unveränderte Quellcode ist das npm-Paket `mediabunny@1.65.2`
     (https://github.com/Vanilagy/mediabunny, Tag v1.65.2). Gebaut mit `tools/build-remux.mjs`.
-  - Schriften Inter und Source Serif 4 – SIL Open Font License 1.1 (`fonts/OFL-*.txt`).
+  - Schriften Inter und Outfit – SIL Open Font License 1.1 (`fonts/OFL-*.txt`).

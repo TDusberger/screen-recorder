@@ -36,7 +36,7 @@ export async function ausfuehren({ url, browser }) {
       !/^\s*(import|export)\b/m.test(verhalten) && !/\bas (const|HTML\w*)\b|: (void|Schema|HTMLElement)\b|<HTML\w+>/.test(verhalten));
   const kopfTeil = html.split('</head>')[0];
   g.pruefe('Reihenfolge im <head>: Stil der Kopfleiste vor dem Stil der Seite; Kopfleisten-HTML direkt nach „Zum Inhalt springen“',
-    kopfTeil.indexOf('<!--KOPF:STIL:BEGIN-->') > 0 && kopfTeil.indexOf('<!--KOPF:STIL:END-->') < kopfTeil.indexOf('<style>\n  /* Eigene Farben') &&
+    kopfTeil.indexOf('<!--KOPF:STIL:BEGIN-->') > 0 && kopfTeil.indexOf('<!--KOPF:STIL:END-->') < kopfTeil.indexOf('<style>\n  /* Farben und Schriften') &&
       /<a class="springen" href="#haupt">Zum Inhalt springen<\/a>\n<!--KOPF:HTML:BEGIN-->/.test(html));
   g.pruefe('Nur noch hell: kein Hell/Dunkel-Schalter, kein data-farbschema, kein prefers-color-scheme, keine Dunkel-Regeln, color-scheme „light“',
     !/schema-schalter|schema-knopf|farbschemaSchalter|data-farbschema[=\]-]|\[data-farbschema|dk-schalter|class="leiste"|\.leiste\b/.test(html) && !/@media\s*\(prefers-color-scheme/.test(html) &&
