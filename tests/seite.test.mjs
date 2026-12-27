@@ -96,23 +96,23 @@ export async function ausfuehren({ url, browser }) {
     g.pruefe('Mikrofonliste gefüllt', (await page.locator('#micSelect option').count()) > 0);
 
     g.abschnitt('Datenschutz und Links');
-    const fuss = await page.$$eval('footer .fuss__nav a', (as) => as.map((a) => ({ href: a.href, text: a.textContent.trim(), target: a.target, rel: a.rel })));
+    const fuss = await page.$$eval('footer .dk-fuss__nav a', (as) => as.map((a) => ({ href: a.href, text: a.textContent.trim(), target: a.target, rel: a.rel })));
     g.pruefe('Fußzeile verlinkt Impressum und Datenschutzerklärung auf www.dusberger.com (Reihenfolge wie auf der Startseite)',
       fuss.length === 2 && fuss[0].href === IMPRESSUM && fuss[1].href === DATENSCHUTZ, fuss.map((a) => a.href).join(' | '));
     {
-      // Auftrag 09: „Quellcode (MIT)“ direkt nach „Lizenzen“, Adresse aus apps.ts, selber Tab (beim Aufnehmen warnt beforeunload), Kontrast in beiden Schemata
+      // „Quellcode (MIT)“ direkt vor „Lizenzen“ (gemeinsame Fußzeile, Auftrag 13), Adresse aus apps.ts, selber Tab (beim Aufnehmen warnt beforeunload), Kontrast in beiden Schemata
       const { APPS } = await import('../src/gemeinsam/kopf/apps.ts');
       const repo = APPS.find((a) => a.id === 'screen-recorder').quellcode;
       const alle = await page.$$eval('footer a', (as) => as.map((a) => a.getAttribute('href')));
-      const q = await page.$$eval('footer a.fuss__quellcode', (as) => as.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.rel,
-        nach: a.previousElementSibling?.id, h: a.getBoundingClientRect().height })));
-      g.pruefe(`Fußzeile: „Quellcode (MIT)“ direkt nach „Lizenzen“ auf ${repo} (aus apps.ts), selber Tab, rel="noopener", Ziel ≥ 44 px; sonst nur Impressum und Datenschutz`,
+      const q = await page.$$eval("footer a[href*='github.com']", (as) => as.map((a) => ({ text: a.textContent.trim(), href: a.getAttribute('href'), target: a.getAttribute('target'), rel: a.rel,
+        vor: a.nextElementSibling?.id, h: a.getBoundingClientRect().height })));
+      g.pruefe(`Gemeinsame Fußzeile: „Quellcode (MIT)“ direkt vor „Lizenzen“ auf ${repo} (aus apps.ts), selber Tab, rel="noopener", Ziel ≥ 44 px; sonst nur Impressum und Datenschutz`,
         repo === 'https://github.com/TDusberger/screen-recorder' && q.length === 1 && q[0].text === 'Quellcode (MIT)' && q[0].href === repo && q[0].target === null && q[0].rel === 'noopener' &&
-          q[0].nach === 'lizenzen' && q[0].h >= 44 && alle.length === 3, JSON.stringify({ q, alle }));
+          q[0].vor === 'lizenzen' && q[0].h >= 44 && alle.length === 3, JSON.stringify({ q, alle }));
       const k = await page.evaluate(() => {
         const rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
         const lum = (c) => { const k = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * k[0] + 0.7152 * k[1] + 0.0722 * k[2]; };
-        let e = document.querySelector('.fuss__quellcode'), hg = 'rgba(0, 0, 0, 0)';
+        let e = document.querySelector("footer a[href*='github.com']"), hg = 'rgba(0, 0, 0, 0)';
         const fg = getComputedStyle(e).color;
         while (e && /rgba\(0, 0, 0, 0\)|transparent/.test(hg)) { hg = getComputedStyle(e).backgroundColor; e = e.parentElement; }
         const [a, b] = [lum(rgb(fg)), lum(rgb(hg))].sort((x, y) => y - x);
@@ -120,10 +120,10 @@ export async function ausfuehren({ url, browser }) {
       });
       g.pruefe(`„Quellcode (MIT)“ Kontrast ≥ 4,5:1 (${k.fg} auf ${k.hg}: ${k.k.toFixed(2)}:1)`, k.k >= 4.5);
     }
-    const fussText = (await page.textContent('footer.fuss')).replace(/\s+/g, ' ');
+    const fussText = (await page.textContent('footer.dk-fuss')).replace(/\s+/g, ' ');
     g.pruefe('Fußzeile wie die Startseite: „© <aktuelles Jahr> Thorsten Dusberger“, Lizenzen, eigener Satz zur lokalen Verarbeitung; kein „Fragen, Fehler …“-Satz',
-      (await page.textContent('.fuss__copy')).trim() === `© ${new Date().getFullYear()} Thorsten Dusberger` && (await page.$('#lizenzen > summary')) !== null &&
-        /Verarbeitung lokal im Browser/.test(fussText) && !/Fragen|Fehler oder|kontakt@/.test(fussText), (await page.textContent('.fuss__copy')).trim());
+      (await page.locator('footer').count()) === 1 && (await page.textContent('.dk-fuss__copy')).trim() === `© ${new Date().getFullYear()} Thorsten Dusberger` && (await page.$('#lizenzen > summary')) !== null &&
+        /Verarbeitung lokal im Browser/.test(fussText) && !/Fragen|Fehler oder|kontakt@/.test(fussText), (await page.textContent('.dk-fuss__copy')).trim());
     g.pruefe('Links öffnen in neuem Tab mit noopener (laufende Aufnahme bleibt erhalten)', fuss.every((a) => a.target === '_blank' && /noopener/.test(a.rel)));
     await page.click('#btnPrivacy');
     g.pruefe('Datenschutz-Hinweis öffnet', await page.evaluate(() => document.getElementById('dlgPrivacy').open));
@@ -140,12 +140,12 @@ export async function ausfuehren({ url, browser }) {
     const marke = await page.$eval('header.dk-kopf .dk-marke', (a) => ({ href: a.getAttribute('href'), logo: !!a.querySelector('.dk-marke__zeichen svg') && a.querySelector('.dk-marke__zeichen').textContent.trim() === '', name: a.querySelector('.dk-marke__name').textContent }));
     g.pruefe('Kopfleiste: Logo „Schlüsselloch“ und „Dusberger · Tools“ mit Link auf https://www.dusberger.com/',
       marke.href === 'https://www.dusberger.com/' && marke.logo && marke.name === 'Dusberger · Tools', JSON.stringify(marke));
-    const kopf = await page.evaluate(() => ({ h1: document.querySelectorAll('main h1').length, titel: document.querySelector('main h1').textContent, sub: document.querySelector('main .sub')?.textContent,
+    const kopf = await page.evaluate(() => ({ h1: document.querySelectorAll('main h1').length, titel: document.querySelector('main h1').textContent, sub: document.querySelector('main .dk-seitenkopf .dk-unterzeile')?.textContent,
       springen: document.querySelector('.springen')?.getAttribute('href'), haupt: !!document.querySelector('main#haupt'), fussInMain: !!document.querySelector('main footer') }));
     g.pruefe('Seitentitel (h1) mit Einleitungssatz darunter, „Zum Inhalt springen“ auf <main id="haupt">, Fußzeile außerhalb von <main>',
       kopf.h1 === 1 && kopf.titel === 'Bildschirmaufnahme für Schulungsvideos' && /bleiben auf diesem PC/.test(kopf.sub ?? '') && kopf.springen === '#haupt' && kopf.haupt && !kopf.fussInMain, JSON.stringify(kopf));
     g.pruefe('Fußzeile: Schloss-Symbol und „Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.“',
-      (await page.textContent('.fuss__text')).trim() === 'Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.' && (await page.$('.fuss__text svg')) !== null);
+      (await page.textContent('.dk-fuss__hinweis')).trim() === 'Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.' && (await page.$('.dk-fuss__hinweis svg')) !== null);
     await page.click('#lizenzen > summary');
     const liz = await page.textContent('#lizenzen');
     g.pruefe('Lizenzen aufklappbar: Mediabunny 1.65.2, Mozilla Public License 2.0, Quellcode-Hinweis',
@@ -176,20 +176,20 @@ export async function ausfuehren({ url, browser }) {
     await page.waitForTimeout(400);
     const farbe = await page.evaluate(() => {
       const cs = (s) => getComputedStyle(document.querySelector(s));
-      return { kopf: cs('header.dk-kopf').backgroundColor, fuss: cs('footer.fuss').backgroundColor, fussText: cs('.fuss__text').color, fussLink: cs('.fuss__nav a').color,
+      return { kopf: cs('header.dk-kopf').backgroundColor, fuss: cs('footer.dk-fuss').backgroundColor, fussText: cs('.dk-fuss__hinweis').color, fussLink: cs('.dk-fuss__nav a').color,
         start: cs('button.primary').backgroundColor, startText: cs('button.primary').color, rec: getComputedStyle(document.documentElement).getPropertyValue('--rec').trim(),
         schema: getComputedStyle(document.documentElement).colorScheme, themenfarbe: document.querySelector('meta[name=theme-color]')?.content };
     });
     g.pruefe('Farben (nur hell): Kopfleiste ohne eigene Fläche, Fußzeile Schieferblau; Startknopf Schieferblau mit weißer Schrift; Fußtext weiß bzw. #D5DEEA; Aufnahme-Rot bleibt; color-scheme „light“, theme-color #F2F3F2',
       farbe.kopf === 'rgba(0, 0, 0, 0)' && farbe.fuss === 'rgb(31, 58, 95)' && farbe.start === 'rgb(31, 58, 95)' && farbe.startText === 'rgb(255, 255, 255)' &&
         farbe.fussText === 'rgb(255, 255, 255)' && farbe.fussLink === 'rgb(213, 222, 234)' && farbe.rec === '#c62828' && farbe.schema === 'light' && farbe.themenfarbe === '#f2f3f2', JSON.stringify(farbe));
-    await page.locator('#lizenzen > summary').focus();
+    await page.locator('.dk-fuss__nav a:last-child').focus();
     await page.keyboard.press('Tab');
     const fq = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return { text: a.textContent.trim(), stil: s.outlineStyle, farbe: s.outlineColor, breite: parseFloat(s.outlineWidth) }; });
-    g.pruefe('Fußzeile: nach „Lizenzen“ folgt per Tab „Quellcode (MIT)“ mit sichtbarem Fokusrahmen (≥ 2 px, weiß)', fq.text === 'Quellcode (MIT)' && fq.stil === 'solid' && fq.breite >= 2 && fq.farbe === 'rgb(255, 255, 255)', JSON.stringify(fq));
+    g.pruefe('Fußzeile: nach „Datenschutz“ folgt per Tab „Quellcode (MIT)“ mit sichtbarem Fokusrahmen (≥ 2 px, weiß)', fq.text === 'Quellcode (MIT)' && fq.stil === 'solid' && fq.breite >= 2 && fq.farbe === 'rgb(255, 255, 255)', JSON.stringify(fq));
     await page.keyboard.press('Tab');
     const fokus = await page.evaluate(() => { const a = document.activeElement, s = getComputedStyle(a); return { text: a.textContent.trim(), stil: s.outlineStyle, farbe: s.outlineColor, breite: parseFloat(s.outlineWidth) }; });
-    g.pruefe('Fokusrahmen (Tastatur) auf Schieferblau in Weiß, mindestens 2 px', fokus.text === 'Datenschutz-Hinweis' && fokus.stil === 'solid' && fokus.farbe === 'rgb(255, 255, 255)' && fokus.breite >= 2, JSON.stringify(fokus));
+    g.pruefe('Fokusrahmen (Tastatur) auf Schieferblau in Weiß, mindestens 2 px (danach „Lizenzen“)', fokus.text === 'Lizenzen' && fokus.stil === 'solid' && fokus.farbe === 'rgb(255, 255, 255)' && fokus.breite >= 2, JSON.stringify(fokus));
 
     g.pruefe('Ergebnisansicht: Hinweis „Prüfen Sie die Aufnahme, bevor Sie sie weitergeben.“ (wie metadaten im Ergebnisbereich)',
       (await page.textContent('#viewResult #pruefHinweis')) === 'Prüfen Sie die Aufnahme, bevor Sie sie weitergeben.');
@@ -211,7 +211,7 @@ export async function ausfuehren({ url, browser }) {
     // Ausnahme: die Copyright-Zeile der Fußzeile („© <Jahr> Thorsten Dusberger“, wie auf der Startseite) – genau einmal
     const ohneCopyright = (s) => s.replace(/©\s*(<span id="jahr">)?\d{4}(<\/span>)?\s*Thorsten Dusberger/g, '©');
     g.pruefe('Name nur in der Copyright-Zeile der Fußzeile (genau einmal in index.html)',
-      (quellen['index.html'].match(/Thorsten/g) ?? []).length === 1 && /© <span id="jahr">\d{4}<\/span> Thorsten Dusberger/.test(quellen['index.html']));
+      (quellen['index.html'].match(/Thorsten/g) ?? []).length === 1 && /© \d{4} Thorsten Dusberger/.test(quellen['index.html']));
     g.pruefe('PDF-Text lesbar (Kontrolle: „Kurzanleitung“, „Gesamter Bildschirm“, „PowerPoint“ gefunden)',
       ['Kurzanleitung', 'GesamterBildschirm', 'PowerPoint'].every((w) => kompakt(quellen['KURZANLEITUNG.pdf']).includes(w.toLowerCase())));
     for (const [name, text] of Object.entries(quellen)) {
@@ -255,8 +255,8 @@ export async function ausfuehren({ url, browser }) {
       erg.farben = await pg.evaluate(alleFarben);
       erg.werte = await pg.evaluate(() => {
         const cs = (s) => getComputedStyle(document.querySelector(s));
-        return { seite: cs('body').backgroundColor, karte: cs('.card').backgroundColor, text: cs('main h1').color, leise: cs('.sub').color,
-          kopf: cs('header.dk-kopf').backgroundColor, fuss: cs('footer.fuss').backgroundColor, start: cs('#btnStart').backgroundColor, startText: cs('#btnStart').color,
+        return { seite: cs('body').backgroundColor, karte: cs('.card').backgroundColor, text: cs('main h1').color, leise: cs('.dk-unterzeile').color,
+          kopf: cs('header.dk-kopf').backgroundColor, fuss: cs('footer.dk-fuss').backgroundColor, start: cs('#btnStart').backgroundColor, startText: cs('#btnStart').color,
           zweitRand: cs('#btnNew').borderTopColor, feld: cs('#title').backgroundColor, rec: cs('button.danger').backgroundColor, recText: cs('button.danger').color,
           schema: cs(':root').colorScheme, themenfarbe: document.querySelector('meta[name=theme-color]').content };
       });
@@ -383,14 +383,14 @@ export async function ausfuehren({ url, browser }) {
       m[breite] = await pg.evaluate(() => {
         const w = (s) => Math.round(document.querySelector(s).getBoundingClientRect().width);
         const karten = [...document.querySelectorAll('#viewSetup > .card')].map((k) => Math.round(k.getBoundingClientRect().left));
-        return { scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, main: w('main'), leiste: w('.dk-kopf__innen'), fuss: w('.fuss__innen'),
+        return { scroll: document.documentElement.scrollWidth - document.documentElement.clientWidth, main: w('main'), leiste: w('.dk-kopf__innen'), fuss: w('.dk-fuss__innen'),
           spalten: new Set(karten).size, h1: parseFloat(getComputedStyle(document.querySelector('main h1')).fontSize), start: w('#btnStart') };
       });
     }
     await c.close();
     g.pruefe('Kein waagrechtes Scrollen bei 375, 1280, 2560 und 3840 px', Object.values(m).every((x) => x.scroll <= 0), Object.entries(m).map(([b, x]) => `${b}: ${x.scroll}`).join(', '));
-    g.pruefe('Rahmenbreite wächst: 1280 → 860 px wie bisher, 2560 → über 1500 px, 3840 → höchstens 1600 px; Kopf, Inhalt und Fuß gleich breit',
-      m[1280].main === 860 && m[2560].main > 1500 && m[3840].main <= 1600 && m[3840].main >= m[2560].main && [1280, 2560, 3840].every((b) => m[b].leiste === m[b].main && m[b].fuss === m[b].main),
+    g.pruefe('Gemeinsame Inhaltsbreite wie metadaten (--dk-breite): 1280 → 960 px, 2560 → über 1500 px, 3840 → höchstens 1600 px; Kopf, Inhalt und Fuß gleich breit',
+      m[1280].main === 960 && m[2560].main > 1500 && m[3840].main <= 1600 && m[3840].main >= m[2560].main && [1280, 2560, 3840].every((b) => m[b].leiste === m[b].main && m[b].fuss === m[b].main),
       JSON.stringify({ 1280: m[1280].main, 2560: m[2560].main, 3840: m[3840].main }));
     g.pruefe('Vorbereitung auf breiten Bildschirmen zweispaltig (bei 1280 px einspaltig), Überschrift wächst leicht (≤ 3,5rem)',
       m[1280].spalten === 1 && m[2560].spalten === 2 && m[3840].spalten === 2 && m[3840].h1 > m[1280].h1 && m[3840].h1 <= 56, JSON.stringify({ spalten: [m[1280].spalten, m[2560].spalten], h1: [m[1280].h1, m[3840].h1] }));

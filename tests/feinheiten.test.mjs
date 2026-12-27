@@ -82,7 +82,7 @@ export async function ausfuehren({ url, browser }) {
       for (const v of ANSICHTEN) {
         await ansichtZeigen(p, v);
         const m = await p.evaluate(() => {
-          const f = document.querySelector('footer.fuss').getBoundingClientRect(), doc = document.documentElement;
+          const f = document.querySelector('footer.dk-fuss').getBoundingClientRect(), doc = document.documentElement;
           const kinder = [...document.querySelector('main').children].filter((e) => e.getClientRects().length);
           const inhaltEnde = Math.max(...kinder.map((e) => e.getBoundingClientRect().bottom)) + scrollY;
           return { fussUnten: f.bottom + scrollY, fussOben: f.top + scrollY, inhaltEnde: Math.round(inhaltEnde), seite: doc.scrollHeight, vh: innerHeight, inhaltKurz: doc.scrollHeight <= innerHeight + 1 };
@@ -170,9 +170,10 @@ export async function ausfuehren({ url, browser }) {
   }
 
   // ---------- 6. Mitlaufende Kopfleiste und „Nach oben“ ----------
-  g.abschnitt('Mitlaufende Kopfleiste und Knopf „Nach oben“ (Vorbereitung; niedriges Fenster 1920×420 und Handy 390×844)');
+  // Handy 390×700: mit der schmaleren gemeinsamen Fußzeile (Auftrag 13) ist die Seite bei 844 px Höhe zu kurz für den Scrolltest
+  g.abschnitt('Mitlaufende Kopfleiste und Knopf „Nach oben“ (Vorbereitung; niedriges Fenster 1920×420 und Handy 390×700)');
   for (const schema of ['hell']) {
-    for (const [w, h] of [[1920, 420], [390, 844]]) {
+    for (const [w, h] of [[1920, 420], [390, 700]]) {
       const { ctx, befund } = await kontext(schema, { viewport: { width: w, height: h } });
       const p = await ctx.newPage();
       await p.goto(url + '/');

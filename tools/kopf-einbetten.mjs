@@ -6,7 +6,8 @@
 //   <!--KOPF:STIL:BEGIN--> … <!--KOPF:STIL:END-->               kopf.css als eigener <style>-Block vor dem Stil der Seite
 //   <!--KOPF:HTML:BEGIN--> … <!--KOPF:HTML:END-->               kopfHtml({ sprache: "de", aktuell: "screen-recorder" })
 //   <!--KOPF:VERHALTEN:BEGIN--> … <!--KOPF:VERHALTEN:END-->     kopf-verhalten.ts ohne Typen als IIFE mit Aufruf von kopfStarten()
-//   <!--KOPF:QUELLCODE:BEGIN--> … <!--KOPF:QUELLCODE:END-->     Fußzeilen-Link „Quellcode (MIT)“: quellcodeLinkHtml("screen-recorder") (Adresse aus apps.ts)
+//   <!--KOPF:FUSS:BEGIN--> … <!--KOPF:FUSS:END-->               gemeinsame Fußzeile: fussHtml({ aktuell: "screen-recorder", lizenzen, zusatz })
+//                                                               (Lizenzen aus src/lizenzen.html, Knopf „Datenschutz-Hinweis“ vor Impressum)
 //
 //   npm run kopf-einbetten              → index.html aktualisieren, danach CSP-Hashes neu (tools/csp-hashes.mjs)
 //   npm run kopf-einbetten -- --check   → nur prüfen (Exit-Code 1, wenn index.html nicht dem Stand entspricht)
@@ -53,14 +54,22 @@ export function verhaltenAlsSkript(quelltext) {
   return skript;
 }
 
+/** Inhalt von „Lizenzen“ (src/lizenzen.html ohne den einleitenden Kommentar). */
+export function lizenzenHtml() {
+  return lf(readFileSync(path.join(ROOT, 'src', 'lizenzen.html'), 'utf8')).replace(/^<!--[\s\S]*?-->\n/, '').trim();
+}
+
+/** Eigener Eintrag vor „Impressum“: öffnet den Datenschutz-Hinweis des Werkzeugs (Dialog #dlgPrivacy). */
+export const ZUSATZ = '\n        <button type="button" class="dk-fuss__link" id="btnPrivacy">Datenschutz-Hinweis</button>';
+
 /** Die vier Bausteine aus dem Modul (seit Auftrag 09 der Startseite kein farbschema.js mehr). */
 export async function bausteine() {
-  const { kopfHtml, quellcodeLinkHtml } = await import(pathToFileURL(path.join(KOPF_ORDNER, 'kopf.ts')).href);
+  const { fussHtml, kopfHtml } = await import(pathToFileURL(path.join(KOPF_ORDNER, 'kopf.ts')).href);
   return {
     STIL: `<style>\n${sicher(lesen('kopf.css'), 'style', 'kopf.css')}</style>`,
     HTML: lf(kopfHtml({ sprache: 'de', aktuell: APP_ID })),
     VERHALTEN: `<script>\n${sicher(verhaltenAlsSkript(lesen('kopf-verhalten.ts')), 'script', 'kopf-verhalten.ts')}</script>`,
-    QUELLCODE: quellcodeLinkHtml(APP_ID),
+    FUSS: lf(fussHtml({ aktuell: APP_ID, lizenzen: sicher(lizenzenHtml(), 'footer', 'src/lizenzen.html'), zusatz: ZUSATZ })),
   };
 }
 
