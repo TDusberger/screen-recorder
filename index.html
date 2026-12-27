@@ -419,8 +419,8 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
 }
 .dk-fuss__link:hover { color: var(--dk-weiss); }
 .dk-fuss :focus-visible { outline: 2px solid var(--dk-weiss); outline-offset: 2px; border-radius: 3px; }
-.dk-fuss__lizenzen > summary { width: max-content; list-style-position: inside; }
-.dk-fuss__lizenzen[open] { flex-basis: 100%; padding-bottom: 8px; }
+.dk-fuss__klapp > summary { width: max-content; list-style-position: inside; }
+.dk-fuss__klapp[open] { flex-basis: 100%; padding-bottom: 8px; }
 .dk-fuss__lizenzinhalt { color: var(--dk-weiss); }
 .dk-fuss__lizenzinhalt p { max-width: 75ch; margin: 6px 0 !important; }
 .dk-fuss__lizenzinhalt ul { margin: 4px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -680,11 +680,11 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
             <div class="dk-aufklapp__innen">
               <div class="dk-menue__kategorie" data-kategorie="dokumente">
             <p class="dk-menue__kategoriename">Dokumente &amp; PDF</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span><span class="dk-menue__kurz">PDF-Seiten als Bild kopieren oder speichern.</span></a></li><li class="dk-menue__bald" data-app="unterschrift"><span class="dk-menue__baldname">PDF unterschreiben</span> <span class="dk-menue__baldetikett">In Arbeit</span></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span><span class="dk-menue__kurz">PDF-Seiten als Bild kopieren oder speichern.</span></a></li><li><a class="dk-menue__link" href="https://ausfuellen.dusberger.com" data-menue-link><span class="dk-menue__name">PDF ausfüllen &amp; unterschreiben →</span><span class="dk-menue__kurz">Formulare ausfüllen, Text einfügen und unterschreiben.</span></a></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="datenschutz">
             <p class="dk-menue__kategoriename">Datenschutz</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span><span class="dk-menue__kurz">Autor, GPS und andere versteckte Angaben aus Dateien entfernen.</span></a></li><li class="dk-menue__bald" data-app="anonym"><span class="dk-menue__baldname">Anonymitäts-Check</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span><span class="dk-menue__kurz">Autor, GPS und andere versteckte Angaben aus Dateien entfernen.</span></a></li><li><a class="dk-menue__link" href="https://check.dusberger.com" data-menue-link><span class="dk-menue__name">Anonymitäts-Check →</span><span class="dk-menue__kurz">Dateien auf personenbezogene Daten prüfen.</span></a></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="ki">
             <p class="dk-menue__kategoriename">KI</p>
@@ -730,11 +730,11 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
         <div class="dk-vollmenue__kategorien">
           <div class="dk-menue__kategorie" data-kategorie="dokumente">
             <p class="dk-menue__kategoriename">Dokumente &amp; PDF</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span></a></li><li class="dk-menue__bald" data-app="unterschrift"><span class="dk-menue__baldname">PDF unterschreiben</span> <span class="dk-menue__baldetikett">In Arbeit</span></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span></a></li><li><a class="dk-menue__link" href="https://ausfuellen.dusberger.com" data-menue-link><span class="dk-menue__name">PDF ausfüllen &amp; unterschreiben →</span></a></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="datenschutz">
             <p class="dk-menue__kategoriename">Datenschutz</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span></a></li><li class="dk-menue__bald" data-app="anonym"><span class="dk-menue__baldname">Anonymitäts-Check</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span></a></li><li><a class="dk-menue__link" href="https://check.dusberger.com" data-menue-link><span class="dk-menue__name">Anonymitäts-Check →</span></a></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="ki">
             <p class="dk-menue__kategoriename">KI</p>
@@ -923,7 +923,7 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
         <a class="dk-fuss__link" href="https://www.dusberger.com/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
       </nav>
       <a class="dk-fuss__link" href="https://github.com/TDusberger/screen-recorder" rel="noopener">Quellcode (MIT)</a>
-      <details class="dk-fuss__lizenzen" id="lizenzen">
+      <details class="dk-fuss__klapp dk-fuss__lizenzen" id="lizenzen">
         <summary class="dk-fuss__link">Lizenzen</summary>
         <div class="dk-fuss__lizenzinhalt"><p>Dieses Werkzeug enthält <b>Mediabunny</b> 1.65.2 (Teilmenge: MP4-Demuxer, MP4-Muxer, Paket-Ein-/Ausgabe), © Vanilagy und Mitwirkende, lizenziert unter der <b>Mozilla Public License 2.0</b>. Der Code ist unverändert, nur gebündelt und minifiziert.</p>
 <pre class="lizenztext">This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.

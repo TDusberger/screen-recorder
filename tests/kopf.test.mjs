@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { cspFuer } from '../tools/csp-hashes.mjs';
 import { einbetten, KOPF_ORDNER } from '../tools/kopf-einbetten.mjs';
 import { pruefsummePruefen } from '../src/gemeinsam/kopf/pruefsumme.mjs';
+import { liveApps } from '../src/gemeinsam/kopf/apps.ts';
 import { gruppe, unerwartet, ueberwachterKontext } from './hilfen.mjs';
 import { PROJEKT, VERCEL_JSON } from './server.mjs';
 
@@ -79,9 +80,9 @@ export async function ausfuehren({ url, browser }) {
       aktuell: [...document.querySelectorAll('#werkzeuge-menue [aria-current="page"]')].map((a) => [a.getAttribute('href'), a.querySelector('.dk-menue__aktuell')?.textContent]),
       live: [...document.querySelectorAll('#werkzeuge-menue a.dk-menue__link')].length,
     }));
-    g.pruefe('Enter öffnet das Aufklappmenü: alle 6 Kategorien, „Screen-Recorder“ als aktuell markiert (aria-current="page", „geöffnet“)',
+    g.pruefe('Enter öffnet das Aufklappmenü: alle 6 Kategorien, „Screen-Recorder“ als aktuell markiert (aria-current="page", „geöffnet“), alle fertigen Werkzeuge aus apps.ts verlinkt',
       z.expanded === 'true' && !z.hidden && JSON.stringify(menue.kategorien) === JSON.stringify(KATEGORIEN) &&
-        JSON.stringify(menue.aktuell) === JSON.stringify([['https://screenrecorder.dusberger.com', 'geöffnet']]) && menue.live === 4, JSON.stringify({ z, menue }));
+        JSON.stringify(menue.aktuell) === JSON.stringify([['https://screenrecorder.dusberger.com', 'geöffnet']]) && menue.live === liveApps().length, JSON.stringify({ z, menue }));
     await pg.keyboard.press('Escape');
     z = await auf();
     g.pruefe('Escape schließt das Aufklappmenü und gibt den Fokus an „Werkzeuge“ zurück', z.expanded === 'false' && z.hidden && z.fokus === 'werkzeuge-knopf', JSON.stringify(z));
