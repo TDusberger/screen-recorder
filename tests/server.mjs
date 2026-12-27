@@ -25,7 +25,7 @@ export function hochgeladeneDateien() {
   });
 }
 
-const TYPEN = { '.html': 'text/html; charset=utf-8', '.pdf': 'application/pdf', '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
+const TYPEN = { '.html': 'text/html; charset=utf-8', '.pdf': 'application/pdf', '.json': 'application/json; charset=utf-8', '.woff2': 'font/woff2', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8' };
 
 /** Ist der Pfad (ohne führenden „/“) laut Positivliste freigegeben? Ordner gelten nur eine Ebene tief. */
 export function freigegeben(liste, name) {

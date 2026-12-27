@@ -9,8 +9,11 @@
 <link rel="preload" href="/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Favicon „Schlüsselloch“ wie www.dusberger.com (favicon.svg: weiß auf Schieferblau), als data:-SVG eingebettet (CSP img-src data:) -->
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cg transform='translate(8.727 7.273) scale(0.727)'%3E%3Ccircle cx='10' cy='8' r='6' fill='%23ffffff'/%3E%3Cpath d='M6.5 11 L13.5 11 L15 22 L5 22 Z' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E">
+<!-- Eigenes Icon (Auftrag 11, erzeugt in ../dusberger-com mit npm run werkzeug-icons): Favicon vereinfacht – roter
+     Aufnahmepunkt mit weißem Ring auf Schieferblau – als data:-SVG (CSP img-src data:). Das Apple-Touch-Icon
+     (Schlüsselloch mit Abzeichen) liegt als /apple-touch-icon.png im Wurzelverzeichnis, bewusst OHNE <link>: Safari
+     sucht es dort von selbst, ein Link würde in Chromium als Bild geladen und von der CSP (img-src data:) blockiert. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cg data-zeichen='aufnahme' transform='translate(3.52 3.52) scale(1.04)'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='%23c62828'/%3E%3C/g%3E%3C/svg%3E">
 <!-- Gemeinsame Kopfleiste (src/gemeinsam/kopf): Bausteine zwischen den KOPF-Markierungen setzt
      „npm run kopf-einbetten“ ein (tools/kopf-einbetten.mjs) – nicht von Hand ändern. -->
 <!--KOPF:STIL:BEGIN-->

@@ -349,7 +349,7 @@ export async function ausfuehren({ url, browser }) {
     g.pruefe('Kein Skript mehr im <head> (das frühere farbschema.js entfällt)', !kopfTeil.includes('<script'));
   }
 
-  g.abschnitt('Logo und Favicon „Schlüsselloch“');
+  g.abschnitt('Logo „Schlüsselloch“ und eigenes Favicon');
   {
     const c = await browser.newContext();
     const pg = await c.newPage();
@@ -365,8 +365,10 @@ export async function ausfuehren({ url, browser }) {
       marke.href === 'https://www.dusberger.com/' && marke.text === '' && marke.svg === '0 0 20 24 true false 2' && !marke.stil &&
         marke.hg === 'rgb(31, 58, 95)' && marke.w >= 36 && marke.h >= 36 && marke.name === 'Dusberger · Tools', JSON.stringify(marke));
     const icon = decodeURIComponent((await pg.getAttribute('link[rel=icon]', 'href')).replace(/^data:image\/svg\+xml,/, ''));
-    g.pruefe('Favicon: weißes Schlüsselloch auf Schieferblau als data:-SVG (wie favicon.svg von www.dusberger.com), kein Petrol/Kupfer',
-      icon.includes("d='M6.5 11 L13.5 11 L15 22 L5 22 Z'") && icon.includes("fill='#1f3a5f'") && !/#0f3b3d|#e8b98a/i.test(icon) && !/e3241b/.test(icon), icon.slice(0, 80));
+    const apple = await pg.$('link[rel="apple-touch-icon"]');
+    g.pruefe('Eigenes Favicon (Auftrag 11): roter Aufnahmepunkt (#C62828) mit weißem Ring auf Schieferblau als data:-SVG, kein Schlüsselloch (vereinfachte Fassung), kein Petrol/Kupfer; Apple-Touch-Icon ohne <link> (Safari sucht /apple-touch-icon.png selbst; ein Link verstieße gegen img-src data:)',
+      icon.includes("data-zeichen='aufnahme'") && icon.includes("fill='#1f3a5f'") && icon.includes("fill='#c62828'") && icon.includes("stroke='#ffffff'") &&
+        !icon.includes('M6.5 11 L13.5 11') && !/#0f3b3d|#e8b98a/i.test(icon) && apple === null, icon.slice(0, 120));
     await c.close();
   }
 

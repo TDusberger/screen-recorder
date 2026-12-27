@@ -16,8 +16,8 @@ export async function ausfuehren({ url, routen }) {
   g.pruefe('Keine middleware.js/.ts und kein api/-Ordner mehr',
     !existsSync(join(PROJEKT, 'middleware.js')) && !existsSync(join(PROJEKT, 'middleware.ts')) && !existsSync(join(PROJEKT, 'api')));
   const hoch = hochgeladeneDateien();
-  g.pruefe('.vercelignore lädt genau index.html, KURZANLEITUNG.pdf, vercel.json und den Ordner fonts/ hoch',
-    JSON.stringify([...hoch].sort()) === JSON.stringify(['KURZANLEITUNG.pdf', 'fonts/', 'index.html', 'vercel.json']), hoch.join(', '));
+  g.pruefe('.vercelignore lädt genau index.html, KURZANLEITUNG.pdf, apple-touch-icon.png, vercel.json und den Ordner fonts/ hoch',
+    JSON.stringify([...hoch].sort()) === JSON.stringify(['KURZANLEITUNG.pdf', 'apple-touch-icon.png', 'fonts/', 'index.html', 'vercel.json']), hoch.join(', '));
   const SCHRIFTEN = ['inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2',
     'outfit-latin-300-normal.woff2', 'outfit-latin-500-normal.woff2'];
   g.pruefe('fonts/ enthält genau die 5 Schriftdateien (Inter 400/500/600, Outfit 300/500) und die 2 OFL-Lizenztexte; kein Source Serif 4',
@@ -60,6 +60,7 @@ export async function ausfuehren({ url, routen }) {
   const cache = (p) => routenAnwenden(routen, p).header['cache-control'];
   g.pruefe('/ und /index.html: no-cache', cache('/') === 'no-cache' && cache('/index.html') === 'no-cache');
   g.pruefe('/KURZANLEITUNG.pdf: 1 Woche', cache('/KURZANLEITUNG.pdf') === 'public, max-age=604800');
+  g.pruefe('/apple-touch-icon.png: 1 Woche', cache('/apple-touch-icon.png') === 'public, max-age=604800');
   g.pruefe('/fonts/…: 1 Woche (Dateinamen ohne Inhalts-Hash, daher nicht immutable)',
     SCHRIFTEN.every((d) => cache('/fonts/' + d) === 'public, max-age=604800'));
   g.pruefe('Sicherheits-Header gelten auch für das PDF', routenAnwenden(routen, '/KURZANLEITUNG.pdf').header['content-security-policy'] === csp);
@@ -71,6 +72,11 @@ export async function ausfuehren({ url, routen }) {
   r = await fetch(url + '/KURZANLEITUNG.pdf');
   const pdf = Buffer.from(await r.arrayBuffer());
   g.pruefe('/KURZANLEITUNG.pdf: 200, echtes PDF, ohne Anmeldung', r.status === 200 && pdf.subarray(0, 5).toString() === '%PDF-' && !r.headers.has('www-authenticate'));
+  r = await fetch(url + '/apple-touch-icon.png');
+  const apple = Buffer.from(await r.arrayBuffer());
+  g.pruefe('/apple-touch-icon.png: 200, PNG 180×180 (eigenes Icon: Schlüsselloch mit Abzeichen), byte-gleich, ohne Anmeldung',
+    r.status === 200 && !r.headers.has('www-authenticate') && apple.equals(readFileSync(join(PROJEKT, 'apple-touch-icon.png'))) &&
+      apple.readUInt32BE(0) === 0x89504e47 && apple.readUInt32BE(16) === 180 && apple.readUInt32BE(20) === 180, String(r.status));
   for (const d of [...SCHRIFTEN, 'OFL-Inter.txt', 'OFL-Outfit.txt']) {
     r = await fetch(url + '/fonts/' + d);
     const inhalt = Buffer.from(await r.arrayBuffer());
