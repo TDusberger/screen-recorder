@@ -6,13 +6,15 @@ import { join } from 'node:path';
 import { cspFuer } from '../tools/csp-hashes.mjs';
 import { einbetten, KOPF_ORDNER } from '../tools/kopf-einbetten.mjs';
 import { pruefsummePruefen } from '../src/gemeinsam/kopf/pruefsumme.mjs';
-import { liveApps } from '../src/gemeinsam/kopf/apps.ts';
+import { kategorienMitApps, liveApps } from '../src/gemeinsam/kopf/apps.ts';
 import { gruppe, unerwartet, ueberwachterKontext } from './hilfen.mjs';
 import { PROJEKT, VERCEL_JSON } from './server.mjs';
 
 const START = 'https://www.dusberger.com/';
 const QUELLCODE = 'https://github.com/TDusberger/screen-recorder';
-const KATEGORIEN = ['Dokumente & PDF', 'Datenschutz', 'KI', 'Bildschirm & Video', 'Text & Daten', 'IT am Arbeitsplatz'];
+/** Kategorien mit sichtbaren Werkzeugen in der Reihenfolge aus apps.ts (leere entfallen) */
+const KATEGORIEN = kategorienMitApps().map((k) => k.kategorie.name.de);
+const SOLL_KATEGORIEN = ['Dokumente & PDF', 'Datenschutz', 'Bildschirm & Video', 'KI', 'Text & Daten'];
 
 export async function ausfuehren({ url, browser }) {
   const g = gruppe('Gemeinsame Kopfleiste – Prüfsumme, Einbettung, CSP, Menüs');
@@ -80,8 +82,8 @@ export async function ausfuehren({ url, browser }) {
       aktuell: [...document.querySelectorAll('#werkzeuge-menue [aria-current="page"]')].map((a) => [a.getAttribute('href'), a.querySelector('.dk-menue__aktuell')?.textContent]),
       live: [...document.querySelectorAll('#werkzeuge-menue a.dk-menue__link')].length,
     }));
-    g.pruefe('Enter öffnet das Aufklappmenü: alle 6 Kategorien, „Screen-Recorder“ als aktuell markiert (aria-current="page", „geöffnet“), alle fertigen Werkzeuge aus apps.ts verlinkt',
-      z.expanded === 'true' && !z.hidden && JSON.stringify(menue.kategorien) === JSON.stringify(KATEGORIEN) &&
+    g.pruefe('Enter öffnet das Aufklappmenü: alle Kategorien in der Reihenfolge aus apps.ts (ohne leere), „Screen-Recorder“ als aktuell markiert (aria-current="page", „geöffnet“), alle fertigen Werkzeuge aus apps.ts verlinkt',
+      z.expanded === 'true' && !z.hidden && JSON.stringify(menue.kategorien) === JSON.stringify(KATEGORIEN) && JSON.stringify(KATEGORIEN) === JSON.stringify(SOLL_KATEGORIEN) &&
         JSON.stringify(menue.aktuell) === JSON.stringify([['https://screenrecorder.dusberger.com', 'geöffnet']]) && menue.live === liveApps().length, JSON.stringify({ z, menue }));
     await pg.keyboard.press('Escape');
     z = await auf();
@@ -114,10 +116,10 @@ export async function ausfuehren({ url, browser }) {
       schema: d.querySelectorAll('[data-farbschema-wahl]').length,
       kategorien: d.querySelectorAll('.dk-menue__kategorie').length,
       aktuell: [...d.querySelectorAll('[aria-current="page"]')].map((a) => a.getAttribute('href')) }));
-    g.pruefe('„Menü“ öffnet das Vollbild-Menü (role=dialog, aria-modal, Fokus auf „Schließen“, Seite scrollt nicht): Start, Werkzeuge, Über mich, Kontakt (www.dusberger.com), 6 Kategorien, Quellcode, Screen-Recorder aktuell, kein Hell/Dunkel, keine Sprachwahl',
+    g.pruefe('„Menü“ öffnet das Vollbild-Menü (role=dialog, aria-modal, Fokus auf „Schließen“, Seite scrollt nicht): Start, Werkzeuge, Über mich, Kontakt (www.dusberger.com), alle Kategorien, Quellcode, Screen-Recorder aktuell, kein Hell/Dunkel, keine Sprachwahl',
       m.expanded === 'true' && !m.hidden && m.fokus === 'Schließen' && m.scroll === 'hidden' && dialog.rolle === 'dialog' && dialog.modal === 'true' && dialog.voll &&
         JSON.stringify(dialog.haupt) === JSON.stringify([['Start', START], ['Werkzeuge', START + '#werkzeuge'], ['Quellcode', QUELLCODE], ['Über mich', START + '#ueber'], ['Kontakt', START + '#kontakt']]) &&
-        dialog.sprache === 0 && dialog.schema === 0 && dialog.kategorien === 6 &&
+        dialog.sprache === 0 && dialog.schema === 0 && dialog.kategorien === KATEGORIEN.length &&
         JSON.stringify(dialog.aktuell) === JSON.stringify(['https://screenrecorder.dusberger.com']), JSON.stringify({ m, dialog }));
     await pg.focus('#vollmenue [data-menue-zu]');
     const fokusFolge = [];
