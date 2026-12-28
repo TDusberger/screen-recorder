@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bildschirmaufnahme</title>
+<title>Screen-Recorder – Dusberger · Tools</title>
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f2f3f2">
 <link rel="preload" href="/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -235,6 +235,7 @@ html.js .dk-kopf--start.dk-kopf--abgesetzt .dk-kopf__innen { padding-top: 8px; p
 .dk-menue__link:hover .dk-menue__name { text-decoration: underline; text-underline-offset: 0.2em; }
 .dk-menue__link[aria-current="page"] { background: var(--dk-flaeche); box-shadow: inset 3px 0 0 var(--dk-blau); }
 .dk-menue__name { font-size: 17px; font-weight: 500; }
+.dk-zusammen { white-space: nowrap; } /* letztes Wort + Pfeil (nameMitPfeilHtml) */
 .dk-menue__kurz { font-size: 14px; line-height: 1.45; color: var(--dk-neben); }
 .dk-menue__etikett,
 .dk-menue__aktuell { margin-left: 6px; padding: 1px 8px; border: 1px solid var(--dk-flaeche-2); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--dk-neben); white-space: nowrap; }
@@ -517,13 +518,16 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
   h1, h2 { font-family: var(--schrift-titel); font-weight: 500; color: var(--blau); }
   .guide h1, .guide h2, .guide h3 { font-family: inherit; font-weight: 700; }
   .top h1 { flex: 1 1 480px; min-width: 0; }
-  /* Ab ca. 1800 px: Vorbereitung zweispaltig (1. Titel und 3. Qualität links, 2. Ton rechts, Start darunter) */
+  /* Ab ca. 1800 px: Vorbereitung zweispaltig – links 1. Titel und 3. Qualität, rechts 2. Ton und direkt darunter der
+     Startknopf (ohne eigene Karte). DOM- und Tab-Reihenfolge bleiben Titel → Ton → Qualität → Start. */
+  .start-zeile { margin-bottom: 18px; }
   @media (min-width: 1800px) {
-    #viewSetup:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 18px; align-items: start; }
+    /* letzte Zeile flexibel: die Höhe von „3. Qualität“ (Zeilen 2–3) fließt in Zeile 3, der Start steht direkt unter „2. Ton“ */
+    #viewSetup:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 18px; align-items: start; }
     #viewSetup > .card:nth-child(1) { grid-column: 1; grid-row: 1; }
     #viewSetup > .card:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
-    #viewSetup > .card:nth-child(3) { grid-column: 1; grid-row: 2; }
-    #viewSetup > .card:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+    #viewSetup > .card:nth-child(3) { grid-column: 1; grid-row: 2 / span 2; }
+    #viewSetup > .start-zeile { grid-column: 2; grid-row: 3; }
   }
 
   /* Sprung-Link (die Kopfleiste selbst kommt aus src/gemeinsam/kopf, siehe KOPF:STIL) */
@@ -680,19 +684,19 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
             <div class="dk-aufklapp__innen">
               <div class="dk-menue__kategorie" data-kategorie="dokumente">
             <p class="dk-menue__kategoriename">Dokumente &amp; PDF</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span><span class="dk-menue__kurz">PDF-Seiten als Bild kopieren oder speichern.</span></a></li><li><a class="dk-menue__link" href="https://ausfuellen.dusberger.com" data-menue-link><span class="dk-menue__name">PDF ausfüllen &amp; unterschreiben →</span><span class="dk-menue__kurz">Formulare ausfüllen, Text einfügen und unterschreiben.</span></a></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu <span class="dk-zusammen">Bild →</span></span><span class="dk-menue__kurz">PDF-Seiten als Bild kopieren oder speichern.</span></a></li><li><a class="dk-menue__link" href="https://ausfuellen.dusberger.com" data-menue-link><span class="dk-menue__name">PDF ausfüllen &amp; <span class="dk-zusammen">unterschreiben →</span></span><span class="dk-menue__kurz">Formulare ausfüllen, Text einfügen und unterschreiben.</span></a></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="datenschutz">
             <p class="dk-menue__kategoriename">Datenschutz</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span><span class="dk-menue__kurz">Autor, GPS und andere versteckte Angaben aus Dateien entfernen.</span></a></li><li><a class="dk-menue__link" href="https://check.dusberger.com" data-menue-link><span class="dk-menue__name">Anonymitäts-Check →</span><span class="dk-menue__kurz">Dateien auf personenbezogene Daten prüfen.</span></a></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten <span class="dk-zusammen">entfernen →</span></span><span class="dk-menue__kurz">Autor, GPS und andere versteckte Angaben aus Dateien entfernen.</span></a></li><li><a class="dk-menue__link" href="https://check.dusberger.com" data-menue-link><span class="dk-menue__name"><span class="dk-zusammen">Anonymitäts-Check →</span></span><span class="dk-menue__kurz">Dateien auf personenbezogene Daten prüfen.</span></a></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="ki">
             <p class="dk-menue__kategoriename">KI</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://ki-spuren.dusberger.com" data-menue-link><span class="dk-menue__name">KI‑Spuren-Check →</span><span class="dk-menue__kurz">Office- und PDF-Dateien auf Spuren von KI‑Werkzeugen prüfen.</span></a></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://ki-spuren.dusberger.com" data-menue-link><span class="dk-menue__name"><span class="dk-zusammen">KI‑Spuren-Check →</span></span><span class="dk-menue__kurz">Office- und PDF-Dateien auf Spuren von KI‑Werkzeugen prüfen.</span></a></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="video">
             <p class="dk-menue__kategoriename">Bildschirm &amp; Video</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://screenrecorder.dusberger.com" aria-current="page" data-menue-link><span class="dk-menue__name">Screen-Recorder → <span class="dk-menue__aktuell">geöffnet</span></span><span class="dk-menue__kurz">Bildschirmvideos aufnehmen und als MP4 speichern.</span></a></li><li class="dk-menue__bald" data-app="video"><span class="dk-menue__baldname">Video kürzen</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://screenrecorder.dusberger.com" aria-current="page" data-menue-link><span class="dk-menue__name"><span class="dk-zusammen">Screen-Recorder →</span> <span class="dk-menue__aktuell">geöffnet</span></span><span class="dk-menue__kurz">Bildschirmvideos aufnehmen und als MP4 speichern.</span></a></li><li class="dk-menue__bald" data-app="video"><span class="dk-menue__baldname">Video kürzen</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
               <div class="dk-menue__kategorie" data-kategorie="text">
             <p class="dk-menue__kategoriename">Text &amp; Daten</p>
@@ -730,19 +734,19 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
         <div class="dk-vollmenue__kategorien">
           <div class="dk-menue__kategorie" data-kategorie="dokumente">
             <p class="dk-menue__kategoriename">Dokumente &amp; PDF</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu Bild →</span></a></li><li><a class="dk-menue__link" href="https://ausfuellen.dusberger.com" data-menue-link><span class="dk-menue__name">PDF ausfüllen &amp; unterschreiben →</span></a></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://pdf.dusberger.com" data-menue-link><span class="dk-menue__name">PDF zu <span class="dk-zusammen">Bild →</span></span></a></li><li><a class="dk-menue__link" href="https://ausfuellen.dusberger.com" data-menue-link><span class="dk-menue__name">PDF ausfüllen &amp; <span class="dk-zusammen">unterschreiben →</span></span></a></li><li class="dk-menue__bald" data-app="scanner"><span class="dk-menue__baldname">Handy-Scanner</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="datenschutz">
             <p class="dk-menue__kategoriename">Datenschutz</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten entfernen →</span></a></li><li><a class="dk-menue__link" href="https://check.dusberger.com" data-menue-link><span class="dk-menue__name">Anonymitäts-Check →</span></a></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://metadaten.dusberger.com" data-menue-link><span class="dk-menue__name">Metadaten <span class="dk-zusammen">entfernen →</span></span></a></li><li><a class="dk-menue__link" href="https://check.dusberger.com" data-menue-link><span class="dk-menue__name"><span class="dk-zusammen">Anonymitäts-Check →</span></span></a></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="ki">
             <p class="dk-menue__kategoriename">KI</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://ki-spuren.dusberger.com" data-menue-link><span class="dk-menue__name">KI‑Spuren-Check →</span></a></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://ki-spuren.dusberger.com" data-menue-link><span class="dk-menue__name"><span class="dk-zusammen">KI‑Spuren-Check →</span></span></a></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="video">
             <p class="dk-menue__kategoriename">Bildschirm &amp; Video</p>
-            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://screenrecorder.dusberger.com" aria-current="page" data-menue-link><span class="dk-menue__name">Screen-Recorder → <span class="dk-menue__aktuell">geöffnet</span></span></a></li><li class="dk-menue__bald" data-app="video"><span class="dk-menue__baldname">Video kürzen</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
+            <ul class="dk-menue__liste"><li><a class="dk-menue__link" href="https://screenrecorder.dusberger.com" aria-current="page" data-menue-link><span class="dk-menue__name"><span class="dk-zusammen">Screen-Recorder →</span> <span class="dk-menue__aktuell">geöffnet</span></span></a></li><li class="dk-menue__bald" data-app="video"><span class="dk-menue__baldname">Video kürzen</span> <span class="dk-menue__baldetikett">In Arbeit</span></li></ul>
           </div>
           <div class="dk-menue__kategorie" data-kategorie="text">
             <p class="dk-menue__kategoriename">Text &amp; Daten</p>
@@ -762,10 +766,10 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
   <!-- Seitentitel und Unterzeile wie in allen Werkzeugen (dk-seitenkopf aus dem Kopf-Modul) -->
   <div class="dk-seitenkopf">
     <div class="top">
-      <h1 class="dk-seitentitel">Bildschirmaufnahme für Schulungsvideos</h1>
+      <h1 class="dk-seitentitel">Screen-Recorder</h1>
       <button type="button" id="btnGuide" class="guide-btn">📖 Anleitung</button>
     </div>
-    <p class="dk-unterzeile">Alle Aufnahmen bleiben auf diesem PC. Es werden keine Aufnahmen an einen Server gesendet.</p>
+    <p class="dk-unterzeile">Bildschirmaufnahmen für Schulungsvideos – alle Aufnahmen bleiben auf diesem PC, nichts wird an einen Server gesendet.</p>
   </div>
 
   <div id="globalMsgs"></div>
@@ -830,10 +834,9 @@ html.dk-menue-offen .dk-nach-oben { display: none; }
       <div id="formatInfo"></div>
     </div>
 
-    <div class="card">
-      <div class="btn-row btn-row-first">
-        <button type="button" class="primary big" id="btnStart">Bildschirm wählen und Aufnahme starten</button>
-      </div>
+    <!-- Start ohne eigene Karte: einspaltig am Ende, ab 1800 px rechts unter „2. Ton“ (Reihenfolge Titel → Ton → Qualität → Start) -->
+    <div class="btn-row btn-row-first start-zeile">
+      <button type="button" class="primary big" id="btnStart">Bildschirm wählen und Aufnahme starten</button>
     </div>
   </section>
 
@@ -2108,15 +2111,16 @@ function updateRecUI() {
   updateTitleBar();
 }
 
+// Titel des Browser-Tabs: im Ruhezustand wie <title>, während der Aufnahme mit Zeit (Name wie im Menü: „Screen-Recorder“)
 function updateTitleBar(countdownN) {
   let t;
   switch (S.phase) {
-    case 'countdown': t = `Start in ${countdownN || ''} … – Bildschirmaufnahme`; break;
-    case 'recording': t = `● REC ${formatTime(elapsedMs())}${S.longHint ? ' · ' + LONG_REC_TITLE : ''} – Bildschirmaufnahme`; break;
-    case 'paused':    t = `❚❚ Pause ${formatTime(elapsedMs())}${S.longHint ? ' · ' + LONG_REC_TITLE : ''} – Bildschirmaufnahme`; break;
-    case 'stopping':  t = 'Wird abgeschlossen … – Bildschirmaufnahme'; break;
-    case 'result':    t = S.remux === 'pending' ? 'Video wird vorbereitet … – Bildschirmaufnahme' : (S.saved ? '✓ Gespeichert' : '■ Aufnahme beendet – bitte speichern') + ' – Bildschirmaufnahme'; break;
-    default:          t = 'Bildschirmaufnahme';
+    case 'countdown': t = `Start in ${countdownN || ''} … – Screen-Recorder`; break;
+    case 'recording': t = `● REC ${formatTime(elapsedMs())}${S.longHint ? ' · ' + LONG_REC_TITLE : ''} – Screen-Recorder`; break;
+    case 'paused':    t = `❚❚ Pause ${formatTime(elapsedMs())}${S.longHint ? ' · ' + LONG_REC_TITLE : ''} – Screen-Recorder`; break;
+    case 'stopping':  t = 'Wird abgeschlossen … – Screen-Recorder'; break;
+    case 'result':    t = S.remux === 'pending' ? 'Video wird vorbereitet … – Screen-Recorder' : (S.saved ? '✓ Gespeichert' : '■ Aufnahme beendet – bitte speichern') + ' – Screen-Recorder'; break;
+    default:          t = 'Screen-Recorder – Dusberger · Tools';
   }
   if (document.title !== t) document.title = t;
 }

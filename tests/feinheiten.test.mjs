@@ -1,8 +1,8 @@
 // Auftrag 08: deckendes Aufklappmenü, Fußzeile am unteren Fensterrand, Name auf dem Handy ohne
 // Abschneiden, geplante Werkzeuge neutral grau, mitlaufende Kopfleiste und Knopf „Nach oben“.
-// Vorlage: ../dusberger-com/tests/feinheiten.test.mjs. Die Seite ist bei 1920×950 nur rund 100 px
-// scrollbar (zu kurz für den Knopf, der erst nach einer Fensterhöhe erscheint) – geprüft wird deshalb
-// mit einem niedrigen Fenster (1920×420) und auf dem Handy (390×844), ohne Platzhalter in der Seite.
+// Vorlage: ../dusberger-com/tests/feinheiten.test.mjs. Die Seite passt bei 1920×940 seit Auftrag 15
+// ganz in das Fenster (zu kurz für den Knopf, der erst nach einer Fensterhöhe erscheint) – geprüft wird
+// deshalb mit einem niedrigen Fenster (1920×360) und auf dem Handy (390×844), ohne Platzhalter in der Seite.
 // Die Ansichten Vorbereitung/Aufnahme/Ergebnis werden wie in seite.test.mjs über die Klasse „hidden“
 // umgeschaltet. Bilder nach tests/.tmp/a08-*.png.
 import { gruppe, tmpPfad, unerwartet, ueberwachterKontext } from './hilfen.mjs';
@@ -171,9 +171,9 @@ export async function ausfuehren({ url, browser }) {
 
   // ---------- 6. Mitlaufende Kopfleiste und „Nach oben“ ----------
   // Handy 390×700: mit der schmaleren gemeinsamen Fußzeile (Auftrag 13) ist die Seite bei 844 px Höhe zu kurz für den Scrolltest
-  g.abschnitt('Mitlaufende Kopfleiste und Knopf „Nach oben“ (Vorbereitung; niedriges Fenster 1920×420 und Handy 390×700)');
+  g.abschnitt('Mitlaufende Kopfleiste und Knopf „Nach oben“ (Vorbereitung; niedriges Fenster 1920×360 und Handy 390×700)');
   for (const schema of ['hell']) {
-    for (const [w, h] of [[1920, 420], [390, 700]]) {
+    for (const [w, h] of [[1920, 360], [390, 700]]) {
       const { ctx, befund } = await kontext(schema, { viewport: { width: w, height: h } });
       const p = await ctx.newPage();
       await p.goto(url + '/');

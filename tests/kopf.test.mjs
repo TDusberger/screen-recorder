@@ -66,7 +66,7 @@ export async function ausfuehren({ url, browser }) {
     }));
     g.pruefe('Logo → https://www.dusberger.com/, Knopf „Werkzeuge“, „Quellcode“ → eigenes Repository, „Über mich“ → …/#ueber, „Kontakt“ → …/#kontakt; keine Sprachwahl, keine Nachtszene; Werkzeug-Überschrift (h1) im Inhalt unter der Kopfleiste',
       nav.marke === START && nav.knopf === 'Werkzeuge' && nav.sprache === 0 && nav.szene === 0 && nav.vorH1 &&
-        JSON.stringify(nav.h1) === JSON.stringify(['Bildschirmaufnahme für Schulungsvideos']) &&
+        JSON.stringify(nav.h1) === JSON.stringify(['Screen-Recorder']) &&
         JSON.stringify(nav.links) === JSON.stringify([['Quellcode', QUELLCODE], ['Über mich', START + '#ueber'], ['Kontakt', START + '#kontakt']]), JSON.stringify(nav));
     const auf = () => pg.evaluate(() => ({ expanded: document.getElementById('werkzeuge-knopf').getAttribute('aria-expanded'), hidden: document.getElementById('werkzeuge-menue').hidden,
       fokus: document.activeElement?.id || document.activeElement?.textContent?.trim().slice(0, 30) }));

@@ -79,7 +79,7 @@ export async function ausfuehren({ url, browser }) {
     g.abschnitt('Laden ohne Anmeldung');
     const antwort = await page.goto(url + '/');
     g.pruefe('Antwort 200, keine Anmeldeabfrage (kein WWW-Authenticate)', antwort.status() === 200 && !(await antwort.allHeaders())['www-authenticate']);
-    g.pruefe('Titel „Bildschirmaufnahme“', (await page.title()) === 'Bildschirmaufnahme');
+    g.pruefe('Titel „Screen-Recorder – Dusberger · Tools“ (wie der Name im Menü)', (await page.title()) === 'Screen-Recorder – Dusberger · Tools');
     g.pruefe('App-Skript und Mediabunny laufen (von der CSP per Hash zugelassen)',
       await page.evaluate(() => typeof window.__recorder === 'object' && typeof window.MP4Remux?.remuxMp4 === 'function'));
     g.pruefe('Stile wirken (CSP-Hash für <style>): Hintergrund (hell #F2F3F2) und Schrift gesetzt',
@@ -143,7 +143,7 @@ export async function ausfuehren({ url, browser }) {
     const kopf = await page.evaluate(() => ({ h1: document.querySelectorAll('main h1').length, titel: document.querySelector('main h1').textContent, sub: document.querySelector('main .dk-seitenkopf .dk-unterzeile')?.textContent,
       springen: document.querySelector('.springen')?.getAttribute('href'), haupt: !!document.querySelector('main#haupt'), fussInMain: !!document.querySelector('main footer') }));
     g.pruefe('Seitentitel (h1) mit Einleitungssatz darunter, „Zum Inhalt springen“ auf <main id="haupt">, Fußzeile außerhalb von <main>',
-      kopf.h1 === 1 && kopf.titel === 'Bildschirmaufnahme für Schulungsvideos' && /bleiben auf diesem PC/.test(kopf.sub ?? '') && kopf.springen === '#haupt' && kopf.haupt && !kopf.fussInMain, JSON.stringify(kopf));
+      kopf.h1 === 1 && kopf.titel === 'Screen-Recorder' && /^Bildschirmaufnahmen für Schulungsvideos – alle Aufnahmen bleiben auf diesem PC, nichts wird an einen Server gesendet\.$/.test(kopf.sub ?? '') && kopf.springen === '#haupt' && kopf.haupt && !kopf.fussInMain, JSON.stringify(kopf));
     g.pruefe('Fußzeile: Schloss-Symbol und „Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.“',
       (await page.textContent('.dk-fuss__hinweis')).trim() === 'Verarbeitung lokal im Browser – keine Übertragung, kein Tracking.' && (await page.$('.dk-fuss__hinweis svg')) !== null);
     await page.click('#lizenzen > summary');
@@ -394,6 +394,46 @@ export async function ausfuehren({ url, browser }) {
       JSON.stringify({ 1280: m[1280].main, 2560: m[2560].main, 3840: m[3840].main }));
     g.pruefe('Vorbereitung auf breiten Bildschirmen zweispaltig (bei 1280 px einspaltig), Überschrift wächst leicht (≤ 3,5rem)',
       m[1280].spalten === 1 && m[2560].spalten === 2 && m[3840].spalten === 2 && m[3840].h1 > m[1280].h1 && m[3840].h1 <= 56, JSON.stringify({ spalten: [m[1280].spalten, m[2560].spalten], h1: [m[1280].h1, m[3840].h1] }));
+  }
+
+  g.abschnitt('Erster Bildschirm (Auftrag 15): Fußzeile bei Full HD sichtbar, Start rechts unter „2. Ton“, sinnvolle Reihenfolge');
+  {
+    const c = await browser.newContext();
+    const pg = await c.newPage();
+    const m = {};
+    for (const [w, h] of [[1920, 940], [1280, 800], [375, 812]]) {
+      await pg.setViewportSize({ width: w, height: h });
+      await pg.goto(url + '/');
+      await pg.evaluate(() => document.fonts.ready);
+      // Mikrofon-Zustand abwarten (im Test automatisch freigegeben: Auswahl und Pegel machen „2. Ton“ höher)
+      await pg.waitForFunction(() => ['micSelectBox', 'micPermBox'].some((id) => { const e = document.getElementById(id); return e && !e.classList.contains('hidden'); }), null, { timeout: 5000 }).catch(() => {});
+      await pg.waitForTimeout(300);
+      m[w] = await pg.evaluate(() => {
+        const r = (s) => document.querySelector(s).getBoundingClientRect(), u = document.querySelector('.dk-unterzeile');
+        const [titel, ton, qual] = [...document.querySelectorAll('#viewSetup > .card')].map((k) => k.getBoundingClientRect());
+        const start = r('#btnStart');
+        return { fussUnten: Math.round(r('footer.dk-fuss').bottom + scrollY), vh: innerHeight, unterzeile: Math.round(u.getBoundingClientRect().height / parseFloat(getComputedStyle(u).lineHeight)),
+          startUnterTon: Math.abs(start.left - ton.left) < 1 && start.top > ton.bottom && start.top - ton.bottom < 30, startAmEnde: start.top > qual.bottom, karteImStart: !!document.querySelector('#btnStart').closest('.card'),
+          links: [Math.round(titel.left), Math.round(qual.left)].every((x) => Math.abs(x - titel.left) < 1) };
+      });
+    }
+    // Tastatur: vom Titel-Feld aus kommt „Bildschirm wählen …“ erst nach den Bedienelementen von Ton und Qualität
+    await pg.setViewportSize({ width: 1920, height: 940 });
+    await pg.focus('#title');
+    const folge = [];
+    for (let i = 0; i < 12; i++) {
+      await pg.keyboard.press('Tab');
+      const id = await pg.evaluate(() => document.activeElement.id);
+      folge.push(id);
+      if (id === 'btnStart') break;
+    }
+    await c.close();
+    g.pruefe('1920 × 940: Fußzeile der Startansicht ohne Scrollen vollständig sichtbar', m[1920].fussUnten <= m[1920].vh, JSON.stringify(m[1920]));
+    g.pruefe('Titel „Screen-Recorder“ mit Unterzeile in höchstens zwei Zeilen (1280 und 1920 px)', m[1920].unterzeile <= 2 && m[1280].unterzeile <= 2, `${m[1920].unterzeile}/${m[1280].unterzeile}`);
+    g.pruefe('Ab 1800 px: Start ohne eigene Karte direkt rechts unter „2. Ton“, links „1. Titel“ und „3. Qualität“', m[1920].startUnterTon && m[1920].links && !m[1920].karteImStart, JSON.stringify(m[1920]));
+    g.pruefe('Einspaltig (1280 und 375 px): Start am Ende unter „3. Qualität“', m[1280].startAmEnde && m[375].startAmEnde);
+    g.pruefe('1280 × 800 und 375 × 812: nicht schlechter als vorher (Fußzeile endete mit freigegebenem Mikrofon bei 1297 bzw. 1813 px)', m[1280].fussUnten < 1297 && m[375].fussUnten < 1813, `1280: ${m[1280].fussUnten}, 375: ${m[375].fussUnten}`);
+    g.pruefe('Tab-Reihenfolge Titel → Ton (Mikrofon, Systemton) → Qualität → Start', folge.at(-1) === 'btnStart' && folge.indexOf('useMic') < folge.indexOf('useSys') && folge.indexOf('useSys') < folge.indexOf('quality') && folge.indexOf('quality') < folge.indexOf('btnStart'), folge.join(' → '));
   }
 
   g.abschnitt('Gegenprobe: CSP wird wirklich durchgesetzt');
